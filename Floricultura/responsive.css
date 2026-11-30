@@ -1,0 +1,51 @@
+@media (max-width:990px) {
+    html {
+        font-size: 55%;
+    }
+
+}
+
+@media (max-width:600px) {
+
+    html {
+        header .fa-bars {
+            display: block;
+        }
+    }
+
+    header nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: rgb(250, 246, 241);
+        border-top: 5px solid rgba(0, 0, 0, 0.1);
+        display: block;
+
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    }
+
+    header #toggler:checked~nav {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+
+
+    header nav a {
+        margin: 1.5em;
+        padding: 1.5em;
+        background-color: white;
+        border: 2px solid rgba(0, 0, 0, 0.1);
+        display: block;
+    }
+
+
+.home{
+    background-position: left;
+}
+
+.home .btn{
+    font-size: 1.7em;
+}
+
+}

@@ -1,0 +1,639 @@
+@import url('https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Pixelify+Sans:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playwrite+AU+NSW:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style-type: none;
+    transition: all 0.2s linear;
+    overflow-x: hidden;
+}
+
+:root {
+    --font01: "Playwrite AU NSW", cursive;
+    --font02: "Poppins", sans-serif;
+    --cor-folhaVerde: #2F5D50;
+    --cor-rosaRose: #F9E4E1;
+    --cor-rosaFlor: #D9486B;
+    --cor-amarelo: #F2B518;
+    --cor-cinza: #333;
+
+
+
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6em;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--cor-rosaRose);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 999;
+    padding: 2em 9%;
+    width: 100%;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+
+}
+
+h1 {
+    background-color: rgba(216, 112, 147, 0.37);
+
+}
+
+.interface {
+    width: 1920px;
+}
+
+
+
+header .logo {
+    font-size: 3em;
+    color: var(--cor-folhaVerde);
+    font-family: var(--font01);
+
+}
+
+header .logo span {
+    color: var(--cor-rosaFlor);
+}
+
+header nav {
+    display: flex;
+    gap: 3rem;
+    font-family: var(--font02);
+
+}
+
+header nav a {
+    font-weight: 600;
+    position: relative;
+    /* referência para o ::after */
+    display: inline-block;
+    
+    color: var(--cor-rosaFlor);
+    text-decoration: none
+}
+
+
+header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    /* nasce na esquerda */
+    bottom: 0;
+    width: 0;
+    /* começa invisível */
+    height: 2px;
+    background-color: var(--cor-folhaVerde);
+    transition: width 0.3s ease;
+}
+
+
+header nav a:hover::after,
+header nav a:focus-visible::after {
+    width: 100%;
+    /* cresce até o fim */
+
+}
+
+
+header nav a:hover {
+    transform: scale(1.05);
+}
+
+header .icons {
+    display: flex;
+    gap: 2rem;
+
+}
+
+header .icons a {
+    color: var(--cor-folhaVerde);
+    font-size: 1.5rem;
+}
+
+header .icons a:hover {
+    transform: scale(1.05);
+    color: var(--cor-rosaFlor);
+}
+
+
+header #toggler {
+    display: none;
+
+}
+
+header .fa-bars {
+    font-size: 2rem;
+    color: var(--cor-cinza);
+
+    padding: .5rem 1.5rem;
+
+    cursor: pointer;
+    display: none;
+
+}
+
+
+
+/* banner */
+
+section {
+    padding: 2rem 9%;
+}
+
+.home {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    background: url(./img/banner1.jpg) no-repeat;
+    background-size: cover;
+    background-position: bottom;
+}
+
+.home .content {
+    max-width: 50rem;
+
+
+}
+
+.home .content h3 {
+    font-size: 6rem;
+    color: var(--cor-cinza);
+    font-family: var(--font01);
+}
+
+.home .content span {
+    font-size: 3.5rem;
+    color: var(--cor-rosaFlor);
+    font-family: var(--font02);
+    font-weight: 600;
+}
+
+.home .content p {
+    font-size: 1.5rem;
+    max-width: 40rem;
+    text-align: justify;
+    font-family: var(--font02);
+    margin-bottom: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1em 2em;
+    background-color: var(--cor-folhaVerde);
+    border-radius: 16px;
+    color: var(--cor-rosaRose);
+    font-family: var(--font02);
+    font-weight: 600;
+    transition: all .5s ease-in-out;
+}
+
+.btn:hover {
+    color: var(--cor-rosaFlor);
+    background-color: var(--cor-rosaRose);
+}
+
+/*sobre*/
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 2em;
+    flex-wrap: wrap;
+    padding: 2em 0;
+    padding-bottom: 2rem;
+
+
+}
+
+.sobre h1 {
+    text-align: center;
+    color: var(--cor-rosaFlor);
+    font-size: 4rem;
+    font-weight: 600;
+}
+
+.sobre span {
+    color: var(--cor-cinza);
+    font-size: 4rem;
+    font-weight: 600;
+
+
+}
+
+.video-container {
+    flex: 1 1 40rem;
+    position: relative;
+
+}
+
+.video-container video {
+    width: 100%;
+    border: 1.5em solid white;
+    border-radius: .5rem;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.1);
+    height: 100%;
+    object-fit: cover;
+
+}
+
+.video-container h3 {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.2rem;
+    background-color: var(--cor-rosaRose);
+    color: var(--cor-cinza);
+    width: 100%;
+    padding: 1em 2em;
+    text-align: center;
+    font-family: var(--font02);
+    mix-blend-mode: screen;
+}
+
+
+.sobre .content {
+    flex: 1 1 40rem;
+    margin-bottom: 3em;
+}
+
+.sobre .content h3 {
+    font-size: 3rem;
+    font-family: var(--font02);
+    margin-top: 1rem;
+
+}
+
+
+.sobre .content p {
+    padding: 1.0rem 0;
+    line-height: 2rem;
+    font-size: 1.3rem;
+
+}
+
+
+.sobre .content .btn {
+    margin-top: 5rem;
+}
+
+
+/* icons */
+
+.icons-container {
+    background-color: whitesmoke;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+
+}
+
+
+.produtos h1 {
+    font-family: var(--font02);
+    font-size: 3em;
+    text-align: center;
+    margin: 2em auto;
+}
+
+.icons-container .icons {
+    background-color: white;
+    border-radius: .5rem;
+    padding: 2rem 3rem;
+    display: flex;
+    gap: 2rem;
+    font-family: var(--font02);
+    flex: 1 1 5rem;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.icons-container .icons i {
+    font-size: 3rem;
+    text-align: center;
+}
+
+
+/*produtos*/
+
+.produtos h1 {
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.produtos .box-container .image img {
+    width: 150px;
+    height: 200px;
+}
+
+.produtos .box-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+
+.produtos .box-container .box {
+    flex: 1 1 30rem;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    border-radius: .5rem;
+    padding: 3rem 2rem;
+    position: relative;
+
+}
+
+.produtos .box-container .box .desconto {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: .7rem 1rem;
+    font-size: 1rem;
+    color: var(--cor-rosaFlor);
+    background: rgba(255, 51, 153, .05);
+    z-index: 1;
+    border-radius: .5rem;
+    font-family: var(--font02);
+
+
+}
+
+
+.produtos .box-container .image {
+    position: relative;
+    text-align: center;
+    padding-top: 2rem;
+    overflow: hidden;
+}
+
+.produtos .box-container .box:hover .image img {
+    transform: scale(1.1);
+}
+
+.produtos .box-container .box .image .icons {
+    position: absolute;
+    bottom: -7rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    text-align: center;
+}
+
+.produtos .box-container .box:hover .image .icons {
+    bottom: 0;
+}
+
+
+
+.produtos .box-container .box .image .icons a {
+    height: 2rem;
+    line-height: 10px;
+    font: 2rem;
+    width: 50%;
+    background: var(--cor-rosaFlor);
+    color: white;
+    padding-top: 8px;
+}
+
+.produtos .box-container .box .image .icons .fa-cart-plus {
+    border-left: 1px solid gainsboro;
+    border-right: 1px solid gainsboro;
+    width: 100%;
+}
+
+
+.produtos .box-container .box .image .icons a:hover {
+    background: #333;
+}
+
+.produtos .box-container .box .content {
+    text-align: center;
+    padding: 2rem;
+}
+
+
+.produtos .box-container .box .content h3 {
+    font-family: var(--font02);
+    color: #333;
+    font-size: 2rem;
+
+}
+
+.produtos .box-container .box .content .price {
+    font-size: 2rem;
+    color: var(--cor-rosaFlor);
+    font-weight: 800;
+    padding-top: 1rem;
+}
+
+.produtos .box-container .box .content .price span {
+    font-size: 1rem;
+    color: var(--cor-cinza);
+    font-weight: 400;
+    text-decoration: line-through;
+}
+
+/*comentário*/
+
+.review .box-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.review h1 {
+    text-align: center;
+    font-size: 3rem;
+    margin: 3rem 0;
+
+}
+
+.review h1 span {
+    color: var(--cor-rosaFlor);
+}
+
+
+
+
+.review .box-container .box {
+    flex: 1 1 30rem;
+    border-radius: .5rem;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    padding: 3rem 2rem;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.review .box-container .box .fa-sharp {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    font-size: 6rem;
+    color: var(--cor-rosaRose);
+
+}
+
+.review .box-container .box .stars {
+    color: var(--cor-amarelo);
+    font-size: 2rem;
+}
+
+.review .box-container .box p {
+    color: var(--cor-cinza);
+    font: 1.5rem;
+    line-height: 1.5;
+    padding-top: 2rem;
+    font-family: var(--font02);
+
+}
+
+
+.review .box-container .box .user {
+    display: flex;
+    align-items: center;
+    padding-top: 2rem;
+}
+
+.review .box-container .box .user img {
+    border-radius: 6px;
+    height: 6rem;
+    width: 6rem;
+    object-fit: cover;
+    margin-right: 1rem;
+}
+
+
+
+
+.review .box-container .box .user h3 {
+    font-size: 2rem;
+    color: var(--cor-cinza);
+}
+
+
+.review .box-container .box .user span {
+    font: 1.3rem;
+    color: gray;
+    font: var(--font02);
+}
+
+
+
+/*contate-nos*/
+
+.contato .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.contato .row form {
+    flex: 1 1 40rem;
+    padding: 2rem 2.5rem;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: white;
+    border-radius: 6px;
+
+}
+
+.contato .row form .box {
+    padding: 1rem;
+    font-size: 1.7rem;
+    color: var(--cor-cinza);
+    text-transform: none;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    margin: .7rem 0;
+    width: 100%;
+
+}
+
+.contato .row form .box:focus {
+   
+   outline: .5px solid var(--cor-rosaFlor)
+}
+
+.contato .row form textarea {
+    height: 15rem;
+    resize: none;
+}
+
+
+.contato .row form .btn{
+    border: none;
+    width: 16rem;
+    
+    
+
+}
+
+.contato .row .image {
+    flex: 1 1 40rem;
+}
+
+.contato .row .image img {
+    width: 100%;
+}
+
+
+/*footer*/
+
+
+.footer .box-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer .box-container .box{
+    flex: 1 1;
+    
+}
+
+.footer .box-container .box h3{
+    color: var(--cor-cinza);
+    font-size: 1.5rem;
+    padding: 1rem 0;
+    font-family: var(--font02);
+}
+
+.footer .box-container .box a {
+    display: block;
+    color: gray;
+    font-size: 1rem;
+    padding: 1rem 0;
+    font-family: var(--font02);
+}
+
+.footer .box-container .box a:hover{
+    color: var(--cor-rosaFlor);
+    
+} 
+
+
+.footer .box-container .box img{
+    width: 180px;
+}
+
+.footer .creditos{
+    text-align: center;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(128, 128, 128, 0.329);
+
+}
+
+.footer .creditos span{
+    color: var(--cor-rosaFlor);
+}
