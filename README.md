@@ -77,7 +77,7 @@ Quero unir **design, tecnologia e visão de negócio** para criar soluções dig
 
 Se quiser trocar ideias sobre interfaces, desenvolvimento, projetos ou tecnologia, será um prazer conversar.
 
-- 💻 GitHub: [Acesse meu GitHub]([https://github.com/seu-usuario](https://github.com/jeffersonventricci))
+- 💻 GitHub: [Acesse meu GitHub](https://github.com/jeffersonventricci)
 - 💼 LinkedIn: [Meu LinkedIn](https://www.linkedin.com/in/jefferson-magno-ventricci/)
 - 🎨 Behance: [Meu Behance](https://www.behance.net/jeffersventric)
 
