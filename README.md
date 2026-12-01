@@ -38,7 +38,7 @@ Também desenvolvi projetos de jogos utilizando **Construct 2**. Minha experiên
 
 ## 🚀 Projetos em destaque
 
-### 🏡 — Sites & Landing Page — 
+### 🏡 — Sites,Landing Page & Design de Interface — 
 
 Landing page conceitual para uma marca fictícia de móveis e design de interiores.
 
@@ -48,10 +48,31 @@ Landing page conceitual para uma marca fictícia de móveis e design de interior
 - Criação de layouts utilizando Flexbox e Grid.
 - Responsividade para diferentes tamanhos de tela.
 
+
+🎨 UI/UX Design
+
+Também desenvolvo projetos de design de interfaces para dispositivos móveis utilizando Figma, aplicando conceitos de UX/UI Design para criar experiências intuitivas, funcionais e visualmente consistentes.
+
+Conhecimentos e práticas:
+
+Design de interfaces mobile (UI Design).
+
+Experiência do usuário (UX Design).
+
+Heurísticas de usabilidade de Nielsen.
+
+Boas práticas de design e usabilidade.
+
+Hierarquia visual e organização de conteúdo.
+
+Consistência visual e padrões de navegação.
+
+Prototipação e criação de interfaces no Figma.
+
 **Tecnologias:** ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) 
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-[🔗 Acesse " Under Construction" ](https://www.behance.net/jeffersventric)
+ 🎨 Behance: [Meu Behance](https://www.behance.net/jeffersventric)
 
 ### 🎮 Projetos com Construct 2
 
