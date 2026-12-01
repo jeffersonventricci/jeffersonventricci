@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comida Quente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TOPO -->
+    <header class="topo" id="home">
+        <div class="container topo__interno">
+            <a href="#home" class="logo">Comida Quente</a>
+            <nav class="menu" aria-label="Principal">
+                <a href="#home">Home</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#pratos">Pratos</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero container">
+            <div class="hero__texto">
+                <p class="hero__boas-vindas">Seja bem-vindo 🍲</p>
+                <h1>Saboreie o melhor <span>momento</span></h1>
+                <p class="hero__descricao">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Totam
+                    necessitatibus nostrum vitae animi itaque tenetur ducimus facere. Quibusdam vel optio ut cum quam
+                    maiores error modi, dolore ratione saepe eius.</p>
+                <div class="hero__botoes">
+                    <a href="#pratos" class="btn btn--cheio">Faça seu Pedido</a>
+                    <a href="#contato" class="btn btn--contorno">Reserve sua Mesa</a>
+                </div>
+            </div>
+            <img class="hero__prato" src="img/prato.png" alt="Prato com carne grelhada, batatas e salada">
+        </section>
+
+        <!-- NÚMEROS -->
+        <section class="numeros container" aria-label="Números do restaurante">
+            <article class="numero"><strong>+999</strong>
+                <p>Clientes atendidos e satisfeitos</p>
+            </article>
+            <article class="numero"><strong>+30</strong>
+                <p>Pratos diferentes para saborear</p>
+            </article>
+            <article class="numero"><strong>10/10</strong>
+                <p>Notas no geral</p>
+            </article>
+            <article class="numero"><strong>10</strong>
+                <p>Franquias espalhadas pelo Estado</p>
+            </article>
+        </section>
+
+        <!-- PRATOS -->
+        <section class="pratos container" id="pratos">
+            <header class="secao__titulo">
+                <h2>Nossos pratos</h2>
+                <p>Feitos na hora e servidos bem quentes. Escolha o seu e peça agora.</p>
+            </header>
+
+            <div class="pratos__grade">
+                <article class="prato">
+                    <span class="prato__icone" aria-hidden="true">🥩</span>
+                    <h3>Costela com batatas</h3>
+                    <p>Costela assada por 8 horas, batatas douradas com ervas e salada fresca.</p>
+                    <a href="#contato" class="btn btn--cheio">Pedir este prato</a>
+                </article>
+
+                <article class="prato">
+                    <span class="prato__icone" aria-hidden="true">🍲</span>
+                    <h3>Feijoada da casa</h3>
+                    <p>Feijão preto com carnes selecionadas, arroz, couve e laranja.</p>
+                    <a href="#contato" class="btn btn--cheio">Pedir este prato</a>
+                </article>
+
+                <article class="prato">
+                    <span class="prato__icone" aria-hidden="true">🍗</span>
+                    <h3>Frango grelhado</h3>
+                    <p>Peito de frango na chapa com legumes salteados e arroz branco.</p>
+                    <a href="#contato" class="btn btn--cheio">Pedir este prato</a>
+                </article>
+
+                <article class="prato">
+                    <span class="prato__icone" aria-hidden="true">🍛</span>
+                    <h3>Strogonoff de carne</h3>
+                    <p>Molho cremoso, arroz soltinho e batata palha crocante.</p>
+                    <a href="#contato" class="btn btn--cheio">Pedir este prato</a>
+                </article>
+
+                <article class="prato">
+                    <span class="prato__icone" aria-hidden="true">🐟</span>
+                    <h3>Moqueca de peixe</h3>
+                    <p>Peixe fresco no leite de coco e dendê, com arroz e pirão.</p>
+                    <a href="#contato" class="btn btn--cheio">Pedir este prato</a>
+                </article>
+
+                <article class="prato">
+                    <span class="prato__icone" aria-hidden="true">🍄</span>
+                    <h3>Risoto de cogumelos</h3>
+                    <p>Arroz arbóreo cremoso com cogumelos frescos e parmesão.</p>
+                    <a href="#contato" class="btn btn--cheio">Pedir este prato</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- HISTÓRIA -->
+        <section class="historia" id="sobre">
+            <div class="container historia__interno">
+                <div class="historia__texto">
+                    <h2>Uma cozinha que começou pequena</h2>
+                    <p>A Comida Quente nasceu em 2008, numa cozinha de bairro com cinco mesas e uma panela grande de
+                        feijão. A receita era simples: comida feita na hora, porção generosa e o prato sempre quente na
+                        mesa.</p>
+                    <p>Com o tempo, os clientes voltaram e trouxeram amigos. Hoje são 10 franquias pelo Estado, mas o
+                        jeito de cozinhar continua o mesmo: ingredientes frescos, tempero caseiro e atendimento de quem
+                        conhece você pelo nome.</p>
+                </div>
+
+                <ol class="linha-tempo">
+                    <li><strong>2008</strong>
+                        <p>Abrimos a primeira cozinha, com cinco mesas.</p>
+                    </li>
+                    <li><strong>2013</strong>
+                        <p>O cardápio chegou a 30 pratos.</p>
+                    </li>
+                    <li><strong>2018</strong>
+                        <p>Inauguramos a primeira franquia.</p>
+                    </li>
+                    <li><strong>2024</strong>
+                        <p>Chegamos a 10 franquias pelo Estado.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="rodape" id="contato">
+        <div class="container rodape__interno">
+            <div class="rodape__marca">
+                <a href="#home" class="logo logo--clara">Comida Quente</a>
+                <p>Comida feita na hora e servida quente, do jeito que você gosta.</p>
+            </div>
+
+            <nav class="rodape__coluna" aria-label="Rodapé">
+                <h3>Navegue</h3>
+                <a href="#home">Home</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#pratos">Pratos</a>
+            </nav>
+
+            <div class="rodape__coluna">
+                <h3>Fale com a gente</h3>
+                <p>Rua Exemplo, 123 – Centro</p>
+                <p>(00) 00000-0000</p>
+                <p>Todos os dias, das 11h às 22h</p>
+            </div>
+        </div>
+        <p class="rodape__copy">© 2026 Comida Quente. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+
+</html>
