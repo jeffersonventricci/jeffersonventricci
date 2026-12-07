@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<!-- início: metadados e recursos principais do documento -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça a cozinha italiana artesanal do Dom Macarrone: massas frescas, pratos feitos com cuidado e momentos para compartilhar.">
+  <meta name="theme-color" content="#52001d">
+  <title>Dom Macarrone | A arte da massa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- início: ícones Font Awesome para controles da interface -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <!-- fim: ícones Font Awesome para controles da interface -->
+  <!-- início: tokens do design system -->
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <!-- fim: tokens do design system -->
+  <!-- início: folha de estilos principal -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- fim: folha de estilos principal -->
+</head>
+<!-- fim: metadados e recursos principais do documento -->
+
+<!-- início: corpo visível do site -->
+<body>
+  <!-- início: cabeçalho sobreposto ao hero e navegação principal -->
+  <header class="site-header">
+    <!-- início: alinhamento interno do cabeçalho -->
+    <div class="site-header__inner">
+      <!-- início: assinatura tipográfica da marca -->
+      <a class="site-brand" href="#inicio" aria-label="Dom Macarrone, início">
+        <span class="site-brand__name">DOM<br>MACARRONE</span>
+      </a>
+      <!-- fim: assinatura tipográfica da marca -->
+
+      <!-- início: navegação principal do site -->
+      <nav class="site-nav" aria-label="Navegação principal">
+        <!-- início: links das seções principais -->
+        <ul class="site-nav__list">
+          <li><a class="is-current" href="#inicio" aria-current="page">Início</a></li>
+          <li><a href="#historia">Nossa história</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <!-- fim: links das seções principais -->
+      </nav>
+      <!-- fim: navegação principal do site -->
+
+      <!-- início: chamada para reservar uma mesa -->
+      <a class="button button--header" href="#contato">
+        <span class="button__text">Reserve sua mesa</span>
+        <span class="button__reveal" aria-hidden="true">Reserve sua mesa</span>
+      </a>
+      <!-- fim: chamada para reservar uma mesa -->
+    </div><!-- .site-header__inner -->
+  </header>
+  <!-- fim: cabeçalho sobreposto ao hero e navegação principal -->
+
+  <!-- início: conteúdo principal da página -->
+  <main id="inicio">
+    <!-- início: hero com carrossel de pratos e chamada principal -->
+    <section class="hero" aria-labelledby="hero-title" data-hero-carousel>
+      <!-- início: imagens do carrossel principal -->
+      <div class="hero__slides" role="group" aria-roledescription="carrossel" aria-label="Destaques da cozinha">
+        <figure class="hero__slide is-active" data-hero-slide role="group" aria-roledescription="slide" aria-label="1 de 3">
+          <img src="assets/images/hero-pasta.jpg" alt="Massa italiana ao molho de tomate com ervas frescas" fetchpriority="high">
+        </figure>
+        <figure class="hero__slide" data-hero-slide role="group" aria-roledescription="slide" aria-label="2 de 3" aria-hidden="true">
+          <img src="assets/images/ravioli.jpg" alt="Ravioli artesanal servido em prato sobre fundo escuro" loading="lazy">
+        </figure>
+        <figure class="hero__slide" data-hero-slide role="group" aria-roledescription="slide" aria-label="3 de 3" aria-hidden="true">
+          <img src="assets/images/gnocchi.jpg" alt="Gnocchi artesanal servido com molho cremoso e ervas" loading="lazy">
+        </figure>
+      </div><!-- .hero__slides -->
+      <!-- fim: imagens do carrossel principal -->
+
+      <!-- início: camada de contraste decorativa do hero -->
+      <div class="hero__shade" aria-hidden="true"></div><!-- .hero__shade -->
+      <!-- fim: camada de contraste decorativa do hero -->
+
+      <!-- início: texto de apresentação e botão principal -->
+      <div class="hero__content">
+        <p class="eyebrow eyebrow--light">Uma experiência gastronômica italiana</p>
+        <h1 id="hero-title">A arte da massa.<br>O prazer de cada momento.</h1>
+        <p class="hero__description">Tradição, cuidado artesanal e sabores feitos para serem apreciados sem pressa.</p>
+        <a class="button button--primary" href="#cardapio">
+          <span class="button__text">Conheça nosso cardápio <span class="button__arrow" aria-hidden="true">›</span></span>
+          <span class="button__reveal" aria-hidden="true">Conheça nosso cardápio <span class="button__arrow">›</span></span>
+        </a>
+      </div><!-- .hero__content -->
+      <!-- fim: texto de apresentação e botão principal -->
+
+      <!-- início: controles laterais do carrossel principal -->
+      <button class="carousel-arrow hero__arrow hero__arrow--previous" type="button" data-hero-previous aria-label="Imagem anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <button class="carousel-arrow hero__arrow hero__arrow--next" type="button" data-hero-next aria-label="Próxima imagem"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      <!-- fim: controles laterais do carrossel principal -->
+
+      <!-- início: indicadores do carrossel principal -->
+      <div class="carousel-dots hero__dots" aria-label="Escolha uma imagem">
+        <button class="carousel-dot is-active" type="button" data-hero-dot="0" aria-label="Mostrar imagem 1 de 3" aria-current="true"></button>
+        <button class="carousel-dot" type="button" data-hero-dot="1" aria-label="Mostrar imagem 2 de 3" aria-current="false"></button>
+        <button class="carousel-dot" type="button" data-hero-dot="2" aria-label="Mostrar imagem 3 de 3" aria-current="false"></button>
+      </div><!-- .carousel-dots .hero__dots -->
+      <!-- fim: indicadores do carrossel principal -->
+    </section>
+    <!-- fim: hero com carrossel de pratos e chamada principal -->
+
+    <!-- início: seção sobre a história e os cuidados da casa -->
+    <section id="historia" class="story" aria-labelledby="story-title">
+      <!-- início: texto de apresentação da casa -->
+      <div class="story__content">
+        <p class="eyebrow">Mais do que uma refeição</p>
+        <h2 id="story-title">A boa gastronomia começa nos detalhes.</h2>
+        <p>No Dom Macarrone, cada prato é preparado com ingredientes selecionados e muito cuidado, para transformar sua refeição em um momento especial.</p>
+        <a class="button button--small" href="#processo">
+          <span class="button__text">Nossa história <span class="button__arrow" aria-hidden="true">›</span></span>
+          <span class="button__reveal" aria-hidden="true">Nossa história <span class="button__arrow">›</span></span>
+        </a>
+      </div><!-- .story__content -->
+      <!-- fim: texto de apresentação da casa -->
+
+      <!-- início: fotografia horizontal do preparo artesanal -->
+      <figure class="story__image">
+        <img src="assets/images/preparo-massa.jpg" alt="Mãos moldando massa fresca artesanal sobre uma bancada de madeira" loading="lazy">
+      </figure>
+      <!-- fim: fotografia horizontal do preparo artesanal -->
+    </section>
+    <!-- fim: seção sobre a história e os cuidados da casa -->
+
+    <!-- início: seção de especialidades do cardápio -->
+    <section id="cardapio" class="menu" aria-labelledby="menu-title">
+      <!-- início: título e categorias do cardápio -->
+      <div class="section-heading">
+        <p class="eyebrow eyebrow--center">Especialidades da casa</p>
+        <h2 id="menu-title">Descubra o prazer de cada massa.</h2>
+        <!-- início: categorias visuais do cardápio -->
+        <ul class="menu-categories" aria-label="Categorias do cardápio">
+          <li><button class="menu-category is-selected" type="button" data-category-filter="recheadas" aria-pressed="true">Massas recheadas</button></li>
+          <li><button class="menu-category" type="button" data-category-filter="tradicionais" aria-pressed="false">Massas tradicionais</button></li>
+          <li><button class="menu-category" type="button" data-category-filter="risotos" aria-pressed="false">Risotos</button></li>
+          <li><button class="menu-category" type="button" data-category-filter="especialidades" aria-pressed="false">Especialidades da casa</button></li>
+        </ul>
+        <!-- fim: categorias visuais do cardápio -->
+      </div><!-- .section-heading -->
+      <!-- fim: título e categorias do cardápio -->
+
+      <!-- início: pratos em destaque no cardápio -->
+      <ul class="menu-cards">
+        <li class="menu-card" data-menu-category="recheadas">
+          <figure class="menu-card__image">
+            <img src="assets/images/ravioli.jpg" alt="Ravioli servido com molho de tomate e queijo ralado" loading="lazy">
+          </figure>
+          <!-- início: nome, descrição e preço ilustrativo do ravioli -->
+          <div class="menu-card__details">
+            <h3>Ravioli di Ricotta</h3>
+            <p>Massa artesanal recheada com ricota e ervas.</p>
+            <!-- valor ilustrativo; substituir pelo preço oficial antes de publicar -->
+            <p class="menu-card__price">R$ 00,00</p>
+          </div><!-- .menu-card__details -->
+        </li>
+        <li class="menu-card" data-menu-category="tradicionais">
+          <figure class="menu-card__image">
+            <img src="assets/images/tagliatelle.jpg" alt="Prato de tagliatelle com manjericão e parmesão" loading="lazy">
+          </figure>
+          <!-- início: nome, descrição e preço ilustrativo do tagliatelle -->
+          <div class="menu-card__details">
+            <h3>Tagliatelle al Pomodoro</h3>
+            <p>Molho de tomate fresco e manjericão.</p>
+            <!-- valor ilustrativo; substituir pelo preço oficial antes de publicar -->
+            <p class="menu-card__price">R$ 00,00</p>
+          </div><!-- .menu-card__details -->
+        </li>
+        <li class="menu-card" data-menu-category="especialidades">
+          <figure class="menu-card__image">
+            <img src="assets/images/gnocchi.jpg" alt="Gnocchi artesanal com molho cremoso e ervas frescas" loading="lazy">
+          </figure>
+          <!-- início: nome, descrição e preço ilustrativo do gnocchi -->
+          <div class="menu-card__details">
+            <h3>Gnocchi della Casa</h3>
+            <p>Nhoque artesanal ao molho de quatro queijos.</p>
+            <!-- valor ilustrativo; substituir pelo preço oficial antes de publicar -->
+            <p class="menu-card__price">R$ 00,00</p>
+          </div><!-- .menu-card__details -->
+        </li>
+      </ul>
+      <!-- fim: pratos em destaque no cardápio -->
+      <!-- início: aviso para categorias ainda sem pratos cadastrados -->
+      <p class="menu-empty" data-menu-empty role="status" hidden>Estamos preparando novidades para esta categoria.</p>
+      <!-- fim: aviso para categorias ainda sem pratos cadastrados -->
+    </section>
+    <!-- fim: seção de especialidades do cardápio -->
+
+    <!-- início: faixa de destaque sobre o preparo das massas -->
+    <section id="processo" class="craft" aria-labelledby="craft-title">
+      <!-- início: imagem panorâmica do preparo -->
+      <figure class="craft__image">
+        <img src="assets/images/chef-finalizacao.jpg" alt="Mãos preparando e cortando massa fresca artesanal" loading="lazy">
+      </figure>
+      <!-- fim: imagem panorâmica do preparo -->
+
+      <!-- início: mensagem sobre o processo artesanal -->
+      <div class="craft__content">
+        <p class="eyebrow">A essência está no preparo</p>
+        <h2 id="craft-title">Feita com tempo.<br>Servida com paixão.</h2>
+        <p>Nossas massas são artesanais, preparadas diariamente com ingredientes selecionados.</p>
+        <a class="button button--small" href="#galeria">
+          <span class="button__text">Nossa essência <span class="button__arrow" aria-hidden="true">›</span></span>
+          <span class="button__reveal" aria-hidden="true">Nossa essência <span class="button__arrow">›</span></span>
+        </a>
+      </div><!-- .craft__content -->
+      <!-- fim: mensagem sobre o processo artesanal -->
+    </section>
+    <!-- fim: faixa de destaque sobre o preparo das massas -->
+
+    <!-- início: carrossel de imagens da cozinha -->
+    <section id="galeria" class="gallery" aria-labelledby="gallery-title">
+      <!-- início: título da galeria -->
+      <div class="section-heading gallery__heading">
+        <p class="eyebrow eyebrow--center">Nossa cozinha em imagens</p>
+        <h2 id="gallery-title">Um olhar sobre nossa cozinha</h2>
+      </div><!-- .section-heading .gallery__heading -->
+      <!-- fim: título da galeria -->
+
+      <!-- início: área rolável das fotografias da galeria -->
+      <div class="gallery__carousel" role="region" aria-roledescription="carrossel" aria-label="Fotografias do Dom Macarrone">
+        <!-- início: sequência de fotografias do carrossel -->
+        <div class="gallery__track" data-gallery-track>
+          <figure class="gallery__slide">
+            <img src="assets/images/hero-pasta.jpg" alt="Massa ao molho de tomate e ervas servida em prato escuro" loading="lazy">
+          </figure>
+          <figure class="gallery__slide">
+            <img src="assets/images/chef-finalizacao.jpg" alt="Mãos preparando massa fresca com uma máquina manual" loading="lazy">
+          </figure>
+          <figure class="gallery__slide">
+            <img src="assets/images/ingredientes.jpg" alt="Ingredientes e massas sobre uma bancada escura" loading="lazy">
+          </figure>
+          <figure class="gallery__slide">
+            <img src="assets/images/sala-jantar.jpg" alt="Mesa posta em um ambiente de restaurante com iluminação aconchegante" loading="lazy">
+          </figure>
+          <figure class="gallery__slide">
+            <img src="assets/images/ingredientes-mesa.jpg" alt="Azeite, tomates, alho e massa sobre uma mesa de madeira" loading="lazy">
+          </figure>
+          <figure class="gallery__slide">
+            <img src="assets/images/vinho-e-tacas.jpg" alt="Garrafa de vinho e duas taças em uma mesa com luz ambiente vermelha" loading="lazy">
+          </figure>
+          <figure class="gallery__slide">
+            <img src="assets/images/chef-cozinha.jpg" alt="Chef trabalhando na cozinha enquanto ergue massa fresca" loading="lazy">
+          </figure>
+          <figure class="gallery__slide">
+            <img src="assets/images/chef-prato.jpg" alt="Chef finalizando um prato de massa em uma panela" loading="lazy">
+          </figure>
+        </div><!-- .gallery__track -->
+        <!-- fim: sequência de fotografias do carrossel -->
+
+        <!-- início: controles do carrossel da galeria -->
+        <button class="carousel-arrow gallery__arrow gallery__arrow--previous" type="button" data-gallery-previous aria-label="Fotos anteriores"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <button class="carousel-arrow gallery__arrow gallery__arrow--next" type="button" data-gallery-next aria-label="Próximas fotos"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        <!-- fim: controles do carrossel da galeria -->
+      </div><!-- .gallery__carousel -->
+      <!-- fim: área rolável das fotografias da galeria -->
+    </section>
+    <!-- fim: carrossel de imagens da cozinha -->
+
+    <!-- início: faixa de identidade e mensagem da marca -->
+    <section class="brand-note" aria-labelledby="brand-note-title">
+      <p class="eyebrow eyebrow--light eyebrow--center">Experiências que ficam à mesa</p>
+      <h2 id="brand-note-title">“La pasta è un'arte.<br>O prazer está em compartilhar.”</h2>
+      <span class="brand-note__ornament" aria-hidden="true">◆</span>
+    </section>
+    <!-- fim: faixa de identidade e mensagem da marca -->
+
+    <!-- início: chamada final para conhecer a casa e reservar -->
+    <section id="contato" class="reservation" aria-labelledby="reservation-title">
+      <!-- início: texto e chamada para reserva -->
+      <div class="reservation__content">
+        <p class="eyebrow">Sua próxima experiência começa aqui</p>
+        <h2 id="reservation-title">Reúna quem você gosta em volta da mesa.</h2>
+        <p>Escolha seu prato favorito e permita-se viver momentos extraordinários.</p>
+        <a class="button button--small" href="#footer-contact">
+          <span class="button__text">Reserve sua mesa <span class="button__arrow" aria-hidden="true">›</span></span>
+          <span class="button__reveal" aria-hidden="true">Reserve sua mesa <span class="button__arrow">›</span></span>
+        </a>
+      </div><!-- .reservation__content -->
+      <!-- fim: texto e chamada para reserva -->
+
+      <!-- início: fotografia de ambiente para a chamada final -->
+      <figure class="reservation__image">
+        <img src="assets/images/reserva-ambiente.jpg" alt="Mesa posta com taças de vinho em restaurante com iluminação acolhedora" loading="lazy">
+      </figure>
+      <!-- fim: fotografia de ambiente para a chamada final -->
+    </section>
+    <!-- fim: chamada final para conhecer a casa e reservar -->
+  </main>
+  <!-- fim: conteúdo principal da página -->
+
+  <!-- início: rodapé com marca, navegação, redes sociais e contato -->
+  <footer class="site-footer">
+    <!-- início: áreas de conteúdo do rodapé -->
+    <div class="site-footer__main">
+      <!-- início: marca e assinatura organizadas no mesmo bloco -->
+      <div class="footer-brand">
+        <a class="site-brand site-brand--footer" href="#inicio" aria-label="Dom Macarrone, voltar ao início">DOM<br>MACARRONE</a>
+        <p>La pasta è un'arte.</p>
+      </div><!-- .footer-brand -->
+      <!-- fim: marca e assinatura organizadas no mesmo bloco -->
+
+      <!-- início: links rápidos do rodapé -->
+      <nav class="footer-nav" aria-label="Navegação do rodapé">
+        <a href="#inicio">Início</a>
+        <a href="#historia">Nossa história</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <!-- fim: links rápidos do rodapé -->
+
+      <!-- início: links para as redes sociais -->
+      <section class="footer-social" aria-labelledby="footer-social-title">
+        <h2 class="footer-social__title" id="footer-social-title">Siga-nos</h2>
+        <ul class="footer-social__links">
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Dom Macarrone"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Dom Macarrone"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+        </ul>
+      </section>
+      <!-- fim: links para as redes sociais -->
+
+      <!-- início: endereço e horário de funcionamento de exemplo -->
+      <div class="footer-contact" id="footer-contact">
+        <p class="footer-contact__title">Reservas e informações</p>
+        <address class="footer-contact__address">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>Rua Exemplo, 123<br>São Paulo – SP</span>
+        </address>
+        <p class="footer-contact__hours">
+          <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          <span>Seg a Dom · 12h às 23h</span>
+        </p>
+      </div><!-- .footer-contact -->
+      <!-- fim: endereço e horário de funcionamento de exemplo -->
+    </div><!-- .site-footer__main -->
+    <!-- fim: áreas de conteúdo do rodapé -->
+
+    <!-- início: direitos autorais -->
+    <small class="site-footer__copyright">&copy; <time datetime="2026">2026</time> Dom Macarrone. Todos os direitos reservados.</small>
+    <!-- fim: direitos autorais -->
+  </footer>
+  <!-- fim: rodapé com marca, navegação, redes sociais e contato -->
+
+  <!-- início: controles dos carrosséis e botões do site -->
+  <script src="js/main.js" defer></script>
+  <!-- fim: controles dos carrosséis e botões do site -->
+</body>
+<!-- fim: corpo visível do site -->
+</html>
