@@ -74,7 +74,7 @@ Prototipação e criação de interfaces no Figma.
 
  🎨 Behance: [Meu Behance](https://www.behance.net/jeffersventric)
 
-### 🎮 Projetos com Construct 2
+### 🎮 Projetos com Construct 2, Godot e I.A
 
 Experimentos e projetos de desenvolvimento de jogos, explorando mecânicas, interações e organização de interfaces.
 
@@ -101,6 +101,7 @@ Se quiser trocar ideias sobre interfaces, desenvolvimento, projetos ou tecnologi
 - 💻 GitHub: [Acesse meu GitHub](https://github.com/jeffersonventricci)
 - 💼 LinkedIn: [Meu LinkedIn](https://www.linkedin.com/in/jefferson-magno-ventricci/)
 - 🎨 Behance: [Meu Behance](https://www.behance.net/jeffersventric)
+- 🎮 Itch.io [Veja meus repositórios](https://jeff-snes.itch.io/)
 
 ---
 
