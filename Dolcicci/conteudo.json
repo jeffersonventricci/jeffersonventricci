@@ -1,0 +1,214 @@
+{
+  "hero": {
+    "eyebrow": "Doceria artesanal · Pedidos online",
+    "titulo": "Doces feitos à mão,",
+    "destaque": "do dia a dia às festas",
+    "texto": "Brownies, bolos, sorvetes artesanais, panettones e chocotones recheados. Cada peça sai do ateliê com acabamento caprichado, embalada para chegar inteira na sua mesa.",
+    "botaoPrimario": "Ver o cardápio",
+    "botaoSecundario": "Encomendas de festa",
+    "selos": [
+      "Entrega no mesmo dia",
+      "São Paulo",
+      "Pedido pelo site"
+    ],
+    "imagem": "/images/panetone-trufado.png"
+  },
+  "categorias": [
+    "Brownies",
+    "Bolos",
+    "Panettones",
+    "Chocotones",
+    "Guirlandas"
+  ],
+  "cardapio": [
+    {
+      "id": "1",
+      "nome": "Brownie Clássico",
+      "descricao": "Brownie tradicional de chocolate com crosta fina e miolo úmido.",
+      "preco": 15,
+      "categoria": "Brownies",
+      "imagem": "/images/brownie-escuro.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "2",
+      "nome": "Brownie Belga com Flor de Sal",
+      "descricao": "Chocolate belga 70%, centro cremoso e um toque de flor de sal por cima.",
+      "preco": 18,
+      "categoria": "Brownies",
+      "imagem": "/images/brownie-flor-de-sal.png",
+      "selo": "Mais pedido",
+      "ativo": true
+    },
+    {
+      "id": "3",
+      "nome": "Brownie com Nozes",
+      "descricao": "Massa de cacau com pedaços de nozes tostadas por cima.",
+      "preco": 20,
+      "categoria": "Brownies",
+      "imagem": "/images/brownie-nozes.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "4",
+      "nome": "Brownie Recheado de Doce de Leite",
+      "descricao": "Massa intensa de cacau com recheio generoso de doce de leite artesanal.",
+      "preco": 22,
+      "categoria": "Brownies",
+      "imagem": "/images/brownie-escuro.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "5",
+      "nome": "Bolo Caseiro com Frutas Cristalizadas",
+      "descricao": "Massa macia coberta com frutas cristalizadas coloridas.",
+      "preco": 45,
+      "categoria": "Bolos",
+      "imagem": "/images/bolo-frutas-cristalizadas.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "6",
+      "nome": "Bolo de Frutas com Cobertura",
+      "descricao": "Bolo de frutas com cobertura branca, cerejas e frutas cristalizadas.",
+      "preco": 48,
+      "categoria": "Bolos",
+      "imagem": "/images/bolo-frutas-cobertura.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "7",
+      "nome": "Panetone Recheado",
+      "descricao": "Panetone artesanal com recheio cremoso, pronto para presentear.",
+      "preco": 65,
+      "categoria": "Panettones",
+      "imagem": "/images/panetone-recheado.png",
+      "selo": "Para festas",
+      "ativo": true
+    },
+    {
+      "id": "8",
+      "nome": "Panetone Trufado",
+      "descricao": "Panetone com gotas de chocolate e cobertura de ganache.",
+      "preco": 68,
+      "categoria": "Panettones",
+      "imagem": "/images/panetone-trufado.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "9",
+      "nome": "Panetone com Cobertura de Chocolate",
+      "descricao": "Panetone coberto com calda de chocolate ao leite.",
+      "preco": 72,
+      "categoria": "Panettones",
+      "imagem": "/images/panetone-cobertura.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "10",
+      "nome": "Chocotone Recheado",
+      "descricao": "Chocotone com recheio cremoso de chocolate e massa fofinha.",
+      "preco": 65,
+      "categoria": "Chocotones",
+      "imagem": "/images/chocotone-recheado.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "11",
+      "nome": "Fatia de Chocotone Recheado",
+      "descricao": "Uma fatia generosa para experimentar antes de levar o inteiro.",
+      "preco": 14,
+      "categoria": "Chocotones",
+      "imagem": "/images/fatia-chocotone-recheado.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "12",
+      "nome": "Chocotone Recheado de Nutella",
+      "descricao": "Chocotone com recheio de Nutella e cobertura de chocolate.",
+      "preco": 70,
+      "categoria": "Chocotones",
+      "imagem": "/images/chocotone-recheado.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "13",
+      "nome": "Guirlanda de Chocolate com Bombons",
+      "descricao": "Guirlanda de chocolate decorada com bombons e enfeites de Natal.",
+      "preco": 80,
+      "categoria": "Guirlandas",
+      "imagem": "/images/guirlanda-bombons.png",
+      "selo": "Natal",
+      "ativo": true
+    },
+    {
+      "id": "14",
+      "nome": "Guirlanda de Chocolate com Praliné",
+      "descricao": "Guirlanda de chocolate com praliné, frutas secas e bolinhas coloridas.",
+      "preco": 85,
+      "categoria": "Guirlandas",
+      "imagem": "/images/guirlanda-praline.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "15",
+      "nome": "Guirlanda Doce de Natal",
+      "descricao": "Guirlanda doce com enfeites de Natal, feita para presente.",
+      "preco": 80,
+      "categoria": "Guirlandas",
+      "imagem": "/images/guirlanda-bombons.png",
+      "selo": "",
+      "ativo": true
+    },
+    {
+      "id": "16",
+      "nome": "Guirlanda Premium de Chocolate",
+      "descricao": "Guirlanda premium com praliné, frutas secas e acabamento artesanal.",
+      "preco": 95,
+      "categoria": "Guirlandas",
+      "imagem": "/images/guirlanda-praline.png",
+      "selo": "",
+      "ativo": true
+    }
+  ],
+  "festas": {
+    "titulo": "Encomendas para a sua comemoração",
+    "texto": "Para festas, pedimos 48h de antecedência. Você escolhe as peças no cardápio e combinamos a entrega ou a retirada direto com o ateliê.",
+    "blocos": [
+      {
+        "titulo": "Bolos inteiros",
+        "texto": "Trufado, de cenoura com ganache ou montado a seu gosto para aniversários e mesas de festa."
+      },
+      {
+        "titulo": "Panettones e chocotones",
+        "texto": "Recheios cremosos, embalagem de presente. Ideais para lembrancinhas e ceias."
+      },
+      {
+        "titulo": "Guirlandas e presentes",
+        "texto": "Peças artesanais de Natal para acompanhar a encomenda ou presentear à parte."
+      }
+    ]
+  },
+  "info": {
+    "slogan": "Doceria artesanal · Um carinho em forma de doce, feito à mão e entregue no mesmo dia.",
+    "taxaEntrega": 12,
+    "distanciaMaxKm": 8,
+    "endereco": "Rua das Amêndoas, 120 · São Paulo",
+    "horario": "Terça a domingo, das 10h às 19h",
+    "pagamento": "Pix, cartão na entrega ou dinheiro. O pedido é confirmado pelo ateliê.",
+    "whatsapp": "5511910032783",
+    "telefone": "",
+    "instagram": ""
+  }
+}

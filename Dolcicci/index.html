@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Doceria artesanal da Dolcicci: brownies, bolos, sorvetes, panettones e chocotones feitos à mão em São Paulo.">
+  <title>Dolcicci · Doceria artesanal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="logo" href="#inicio" aria-label="Dolcicci, voltar ao início">Dolcicci</a>
+
+    <nav aria-label="Principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#festas">Festas</a>
+      <a href="#entrega">Entrega</a>
+    </nav>
+
+    <button type="button" class="btn-pedido" id="abrir-pedido" aria-controls="pedido">
+      <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+      <span>Pedido</span>
+      <span class="contador" id="contador" aria-live="polite">0</span>
+      <span class="sr-only">itens no pedido</span>
+    </button>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero-texto">
+        <p class="eyebrow" id="hero-eyebrow" data-reveal></p>
+        <h1 id="hero-titulo" data-reveal>
+          <span id="hero-titulo-texto"></span>
+          <em id="hero-destaque"></em>
+        </h1>
+        <p class="lead" id="hero-texto" data-reveal></p>
+        <div class="botoes" data-reveal>
+          <a class="btn btn-primario" href="#cardapio" id="hero-btn1"></a>
+          <a class="btn btn-secundario" href="#festas" id="hero-btn2"></a>
+        </div>
+        <ul class="selos" id="hero-selos" data-reveal></ul>
+      </div>
+      <figure class="hero-img" data-reveal>
+        <img id="hero-img" alt="Panetone coberto com ganache de chocolate">
+      </figure>
+    </section>
+
+    <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="cardapio-topo">
+        <div class="cabeca">
+          <h2 id="cardapio-titulo" data-split data-reveal>Um cardápio curto, feito por encomenda</h2>
+          <p data-reveal>Poucos itens, sempre frescos. Escolha o seu e finalize em poucos toques.</p>
+        </div>
+
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+
+        <p class="status-grade" id="status-grade" aria-live="polite"></p>
+      </div>
+
+      <div class="grade" id="grade"></div>
+      <div class="mais-produtos">
+        <button type="button" class="btn btn-secundario" id="mostrar-mais" aria-controls="grade" aria-expanded="false" hidden></button>
+      </div>
+    </section>
+
+    <section class="festas" id="festas" aria-labelledby="festas-titulo">
+      <div class="festas-caixa" data-reveal>
+        <div>
+          <p class="eyebrow">Festas e eventos</p>
+          <h2 id="festas-titulo" data-split data-reveal></h2>
+          <p id="festas-texto" data-reveal></p>
+          <a class="btn btn-primario" href="#cardapio">Montar a encomenda</a>
+        </div>
+        <div class="blocos" id="festas-blocos"></div>
+      </div>
+    </section>
+
+    <section class="entrega" id="entrega" aria-labelledby="entrega-titulo">
+      <h2 class="sr-only" id="entrega-titulo">Entrega, retirada e pagamento</h2>
+      <div class="colunas" id="entrega-colunas"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div>
+      <p class="logo">Dolcicci</p>
+      <p id="rodape-slogan"></p>
+    </div>
+    <div>
+      <p class="eyebrow">Atendimento</p>
+      <p id="rodape-horario"></p>
+      <p id="rodape-endereco"></p>
+    </div>
+    <p class="copy">© 2026 Dolcicci. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Painel do pedido -->
+  <dialog id="pedido" class="pedido" aria-labelledby="pedido-titulo">
+    <div class="pedido-topo">
+      <h2 id="pedido-titulo">Seu pedido</h2>
+      <button type="button" class="btn-fechar" id="fechar-pedido" aria-label="Fechar pedido">×</button>
+    </div>
+
+    <p class="vazio" id="pedido-vazio">Seu pedido está vazio. Escolha algo no cardápio para começar.</p>
+    <ul class="pedido-itens" id="pedido-itens"></ul>
+
+    <form id="form-pedido" novalidate>
+      <fieldset class="campo-grupo">
+        <legend>Como você quer receber?</legend>
+        <label class="opcao">
+          <input type="radio" name="tipo" value="entrega" checked>
+          <span>Entrega</span>
+        </label>
+        <label class="opcao">
+          <input type="radio" name="tipo" value="retirada">
+          <span>Retirada no ateliê</span>
+        </label>
+      </fieldset>
+
+      <label class="campo">
+        <span>Seu nome</span>
+        <input type="text" name="nome" required autocomplete="name">
+        <small class="erro" id="erro-nome" hidden>Informe seu nome para continuar.</small>
+      </label>
+
+      <label class="campo" id="campo-endereco">
+        <span>Endereço para entrega</span>
+        <input type="text" name="endereco" autocomplete="street-address">
+        <small class="erro" id="erro-endereco" hidden>Informe o endereço para a entrega.</small>
+      </label>
+
+      <label class="campo">
+        <span>Forma de pagamento</span>
+        <select name="pagamento">
+          <option>Pix</option>
+          <option>Cartão na entrega</option>
+          <option>Dinheiro</option>
+        </select>
+      </label>
+
+      <label class="campo">
+        <span>Observações (opcional)</span>
+        <textarea name="observacoes" rows="3" placeholder="Ex.: sem castanhas, cartão de mensagem"></textarea>
+      </label>
+
+      <dl class="resumo">
+        <div><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div>
+        <div><dt>Entrega</dt><dd id="taxa">R$ 0,00</dd></div>
+        <div class="total"><dt>Total</dt><dd id="total">R$ 0,00</dd></div>
+      </dl>
+
+      <button type="submit" class="btn btn-primario btn-largo" id="enviar" disabled>
+        Enviar pedido pelo WhatsApp
+      </button>
+      <p class="ajuda">Você confirma os detalhes com a equipe pelo WhatsApp. Pedidos para festas precisam de 48h de antecedência.</p>
+      <p class="confirmacao" id="confirmacao" role="status" hidden></p>
+      <button type="button" class="btn btn-secundario btn-largo" id="limpar">Limpar pedido</button>
+    </form>
+  </dialog>
+
+  <!-- Atalho flutuante para o WhatsApp -->
+  <a class="whatsapp-flutuante" id="whatsapp-flutuante" href="#" target="_blank" rel="noopener"
+     aria-label="Falar com a Dolcicci pelo WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+  <script src="/js/site.js"></script>
+</body>
+</html>
