@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noël Noir — Design System de Natal (Mono Escuro)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070709',
+            nocturne: '#0D0D11',
+            charcoal: '#14141A',
+            graphite: '#1C1C24',
+            slateborder: '#282834',
+            frost: '#F4F1EA',
+            silver: '#C8C5BE',
+            ash: '#8A8680',
+            champagne: '#D4AF37',
+            'champagne-soft': '#E7CF7F',
+            ruby: '#8B1E2D',
+            'ruby-bright': '#B83244',
+            pine: '#163026',
+            'pine-glow': '#285443'
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #070709;
+      --bg-nocturne: #0D0D11;
+      --bg-charcoal: #14141A;
+      --bg-graphite: #1C1C24;
+      --border-subtle: #282834;
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --text-frost: #F4F1EA;
+      --text-silver: #C8C5BE;
+      --text-ash: #8A8680;
+      --accent-gold: #D4AF37;
+      --accent-ruby: #8B1E2D;
+      --accent-pine: #163026;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-frost);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 175, 55, 0.08), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 90% 25%, rgba(139, 30, 45, 0.08), transparent 55%),
+        radial-gradient(ellipse 55% 45% at 10% 70%, rgba(22, 48, 38, 0.16), transparent 60%),
+        var(--bg-obsidian);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle noise texture for inputs & surfaces */
+    .noise-surface {
+      background-image:
+        radial-gradient(rgba(244, 241, 234, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(212, 175, 55, 0.025) 1px, transparent 0);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+
+    /* Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity 0.5s ease;
+    }
+
+    /* Twinkling fairy lights along the very top */
+    .fairy-wire {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      pointer-events: none;
+      z-index: 55;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 12px;
+      transition: opacity 0.4s ease;
+    }
+    .fairy-wire::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.28), transparent);
+    }
+    .bulb {
+      width: 5px;
+      height: 8px;
+      border-radius: 50% 50% 60% 60%;
+      background: #E7CF7F;
+      margin-top: 2px;
+      box-shadow: 0 0 8px rgba(231, 207, 127, 0.85), 0 0 16px rgba(212, 175, 55, 0.45);
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .bulb:nth-child(3n) {
+      background: #F4F1EA;
+      box-shadow: 0 0 8px rgba(244, 241, 234, 0.85), 0 0 14px rgba(244, 241, 234, 0.4);
+      animation-duration: 3.4s;
+    }
+    .bulb:nth-child(4n) {
+      background: #C95B69;
+      box-shadow: 0 0 8px rgba(184, 50, 68, 0.8), 0 0 14px rgba(139, 30, 45, 0.45);
+      animation-duration: 2.3s;
+    }
+    .bulb:nth-child(even) {
+      animation-delay: 1.1s;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Animated Santa Sleigh crossing the sky */
+    .sleigh-track {
+      position: fixed;
+      top: 78px;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
+      transition: opacity 0.4s ease;
+    }
+    .sleigh-runner {
+      position: absolute;
+      left: -260px;
+      top: 10px;
+      animation: sleighFly 22s linear infinite;
+      opacity: 0.55;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.35));
+    }
+    @keyframes sleighFly {
+      0% { transform: translateX(0) translateY(0) scale(0.85); }
+      25% { transform: translateX(35vw) translateY(-10px) scale(0.9); }
+      50% { transform: translateX(65vw) translateY(4px) scale(0.85); }
+      75% { transform: translateX(95vw) translateY(-8px) scale(0.8); }
+      100% { transform: translateX(calc(100vw + 420px)) translateY(0) scale(0.82); }
+    }
+
+    /* Hanging Bauble Swing */
+    .bauble-hang {
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bauble-hang:hover {
+      animation: baubleSwing 1.4s ease-in-out infinite;
+    }
+    @keyframes baubleSwing {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      75% { transform: rotate(-10deg); }
+    }
+
+    /* Starlight shimmer */
+    .star-twinkle {
+      animation: starPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes starPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Shimmer button hover */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.32), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+    .btn-shimmer:hover::after {
+      left: 140%;
+    }
+
+    /* Card metallic hover */
+    .card-nocturne {
+      background: linear-gradient(180deg, rgba(28, 28, 36, 0.72) 0%, rgba(15, 15, 20, 0.92) 100%);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card-nocturne:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.8), 0 0 24px -10px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Magnetic glow hover lab card */
+    .glow-border-card {
+      position: relative;
+      background: #121218;
+      border: 1px solid #282834;
+      overflow: hidden;
+    }
+    .glow-border-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(212,175,55,0.18), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .glow-border-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Custom checkbox & radio */
+    .custom-check {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1px solid #434354;
+      border-radius: 5px;
+      background: #0D0D11;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .custom-check::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: transform 0.15s ease;
+      box-shadow: inset 1em 1em #070709;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    .custom-check:checked {
+      background: #D4AF37;
+      border-color: #D4AF37;
+      box-shadow: 0 0 10px rgba(212,175,55,0.35);
+    }
+    .custom-check:checked::before {
+      transform: scale(1);
+    }
+
+    .custom-radio {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1px solid #434354;
+      border-radius: 9999px;
+      background: #0D0D11;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .custom-radio::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #D4AF37;
+      transform: scale(0);
+      transition: transform 0.15s ease;
+    }
+    .custom-radio:checked {
+      border-color: #D4AF37;
+      box-shadow: 0 0 10px rgba(212,175,55,0.35);
+    }
+    .custom-radio:checked::before {
+      transform: scale(1);
+    }
+
+    /* FAQ Accordion */
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-body {
+      max-height: 220px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-chevron {
+      transition: transform 0.25s ease;
+    }
+
+    /* Hide scrollbar cleanly for chip nav */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast */
+    #toast {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Section divider ornament */
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #D4AF37;
+      opacity: 0.7;
+    }
+    .ornament-line::before,
+    .ornament-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.35), transparent);
+    }
+  </style>
+</head>
+<body class="text-frost antialiased selection:bg-champagne/30 selection:text-frost">
+
+  <!-- Animated Falling Snowflakes Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Minimalist Twinkling Fairy Lights -->
+  <div id="fairy-lights" class="fairy-wire" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <!-- Animated Santa Sleigh Silhouette -->
+  <div id="sleigh-layer" class="sleigh-track" aria-hidden="true">
+    <svg class="sleigh-runner" width="230" height="54" viewBox="0 0 230 54" fill="none">
+      <!-- Reindeer 2 -->
+      <path d="M198 30c3-4 8-5 12-4l5-6 3 1-2 6c2 2 2 5 0 7l-1 8h-2l-1-7h-6l-2 7h-2l1-6-5-2-2 6h-2l1-8-3-3 1-3z" fill="#E7CF7F"/>
+      <path d="M214 19l-2-4m2 4l4-4m-3 2l3 1" stroke="#E7CF7F" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Reindeer 1 -->
+      <path d="M148 31c3-4 8-5 12-4l5-6 3 1-2 6c2 2 2 5 0 7l-1 8h-2l-1-7h-6l-2 7h-2l1-6-5-2-2 6h-2l1-8-3-3 1-3z" fill="#D4AF37"/>
+      <path d="M164 20l-2-4m2 4l4-4m-3 2l3 1" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Reins -->
+      <path d="M105 32 Q132 37 154 29 M164 29 Q184 35 204 28" stroke="#D4AF37" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.7"/>
+      <!-- Sleigh -->
+      <path d="M40 24c4 10 12 16 26 16h34c9 0 15-6 18-13l-12 2c-3 4-8 6-14 6H70c-9 0-15-4-19-11H40z" fill="#D4AF37"/>
+      <path d="M35 44h68c8 0 13-3 17-9" stroke="#E7CF7F" stroke-width="2" stroke-linecap="round"/>
+      <path d="M48 40l-4 4M90 40l4 4" stroke="#E7CF7F" stroke-width="1.8"/>
+      <!-- Gifts & Santa silhouette -->
+      <circle cx="80" cy="19" r="5" fill="#F4F1EA"/>
+      <path d="M74 26c0-4 12-4 12 0v9H74v-9z" fill="#B83244"/>
+      <rect x="58" y="22" width="10" height="10" rx="1.5" fill="#E7CF7F"/>
+      <rect x="52" y="26" width="8" height="8" rx="1" fill="#F4F1EA" opacity="0.85"/>
+      <!-- Starlight trail -->
+      <circle cx="24" cy="30" r="1.5" fill="#E7CF7F" opacity="0.9"/>
+      <circle cx="12" cy="24" r="1" fill="#F4F1EA" opacity="0.7"/>
+      <circle cx="32" cy="37" r="1.2" fill="#D4AF37" opacity="0.6"/>
+      <circle cx="5" cy="33" r="0.9" fill="#E7CF7F" opacity="0.5"/>
+      <!-- Rudolph glowing nose -->
+      <circle cx="218" cy="22" r="2.2" fill="#E63946"/>
+    </svg>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-6 opacity-0 pointer-events-none bg-charcoal border border-champagne/50 text-frost px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm">
+    <i data-lucide="sparkles" class="w-4 h-4 text-champagne"></i>
+    <span id="toast-msg">Copiado!</span>
+  </div>
+
+  <!-- Sticky Navbar Component -->
+  <header class="sticky top-0 z-45 backdrop-blur-xl bg-obsidian/80 border-b border-slateborder/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#topo" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-champagne/20 to-ruby/25 border border-champagne/40 flex items-center justify-center group-hover:border-champagne transition">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#D4AF37"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="font-display text-xl font-semibold tracking-wider text-frost">NOËL <span class="text-champagne">NOIR</span></span>
+          <span class="block text-[10px] font-mono uppercase tracking-[0.22em] text-ash">Design System v1.0</span>
+        </div>
+      </a>
+
+      <!-- Center Nav with Dropdown -->
+      <nav class="hidden md:flex items-center gap-6 text-sm text-silver">
+        <a href="#tokens" class="hover:text-champagne transition">Cores &amp; Fontes</a>
+        <div class="relative" id="nav-dropdown-wrapper">
+          <button type="button" id="nav-dropdown-btn" class="flex items-center gap-1 hover:text-champagne transition py-1">
+            <span>Componentes</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" id="nav-dropdown-chevron"></i>
+          </button>
+          <div id="nav-dropdown-menu" class="hidden absolute top-full left-0 mt-2 w-60 rounded-xl bg-charcoal border border-slateborder shadow-2xl p-2 z-50">
+            <a href="#efeitos" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-graphite text-silver hover:text-frost transition">
+              <i data-lucide="snowflake" class="w-4 h-4 text-champagne"></i>
+              <span>Efeitos &amp; Enfeites</span>
+            </a>
+            <a href="#hero-preview" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-graphite text-silver hover:text-frost transition">
+              <i data-lucide="gallery-horizontal" class="w-4 h-4 text-champagne"></i>
+              <span>Hero Rotativo</span>
+            </a>
+            <a href="#botoes" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-graphite text-silver hover:text-frost transition">
+              <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-champagne"></i>
+              <span>Botões &amp; Hovers</span>
+            </a>
+            <a href="#cards" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-graphite text-silver hover:text-frost transition">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-champagne"></i>
+              <span>Cards de Produto</span>
+            </a>
+            <a href="#formularios" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-graphite text-silver hover:text-frost transition">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-champagne"></i>
+              <span>Inputs, Radio &amp; Check</span>
+            </a>
+            <a href="#carrinho" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-graphite text-silver hover:text-frost transition">
+              <i data-lucide="credit-card" class="w-4 h-4 text-champagne"></i>
+              <span>Carrinho &amp; Checkout</span>
+            </a>
+          </div>
+        </div>
+        <a href="#faq" class="hover:text-champagne transition">FAQ</a>
+        <a href="#newsletter" class="hover:text-champagne transition">Newsletter</a>
+      </nav>
+
+      <!-- Right Actions: FX Toggles + Cart Indicator -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="quick-snow-toggle" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-charcoal border border-champagne/40 text-champagne hover:bg-champagne hover:text-obsidian transition" title="Ligar/Desligar neve">
+          <i data-lucide="snowflake" class="w-3.5 h-3.5"></i>
+          <span>Neve</span>
+        </button>
+        <a href="#carrinho" class="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-graphite border border-slateborder hover:border-champagne/50 text-xs font-medium transition">
+          <i data-lucide="shopping-cart" class="w-4 h-4 text-champagne"></i>
+          <span class="hidden sm:inline">Sacola</span>
+          <span id="nav-cart-count" class="w-5 h-5 rounded-full bg-ruby text-frost text-[11px] font-mono flex items-center justify-center">2</span>
+        </a>
+      </div>
+    </div>
+    <!-- Mobile Quick Scroll Anchors -->
+    <div class="md:hidden border-t border-slateborder/60 px-4 py-2 flex gap-4 overflow-x-auto no-scrollbar text-xs text-silver">
+      <a href="#efeitos" class="shrink-0 hover:text-champagne">Efeitos</a>
+      <a href="#tokens" class="shrink-0 hover:text-champagne">Cores &amp; Fontes</a>
+      <a href="#hero-preview" class="shrink-0 hover:text-champagne">Hero</a>
+      <a href="#botoes" class="shrink-0 hover:text-champagne">Botões</a>
+      <a href="#cards" class="shrink-0 hover:text-champagne">Cards</a>
+      <a href="#formularios" class="shrink-0 hover:text-champagne">Inputs</a>
+      <a href="#carrinho" class="shrink-0 hover:text-champagne">Carrinho</a>
+      <a href="#faq" class="shrink-0 hover:text-champagne">FAQ</a>
+    </div>
+  </header>
+
+  <main id="topo" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+
+    <!-- Opening Header -->
+    <section class="relative pt-14 pb-10 sm:pt-20 sm:pb-14 text-center">
+      <!-- Decorative hanging baubles -->
+      <div class="hidden sm:flex justify-between absolute top-0 left-4 right-4 pointer-events-none" aria-hidden="true">
+        <div class="flex gap-8 pointer-events-auto">
+          <div class="bauble-hang flex flex-col items-center cursor-pointer">
+            <div class="w-px h-14 bg-gradient-to-b from-champagne/60 to-champagne"></div>
+            <svg width="28" height="32" viewBox="0 0 28 32" fill="none">
+              <rect x="11" y="0" width="6" height="4" rx="1" fill="#D4AF37"/>
+              <circle cx="14" cy="17" r="12" fill="url(#baubleGold)" stroke="#E7CF7F" stroke-width="0.8"/>
+              <path d="M9 12c2-3 5-3.5 7-2" stroke="#fff" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+              <defs>
+                <radialGradient id="baubleGold" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#E7CF7F"/>
+                  <stop offset="55%" stop-color="#8A6D1F"/>
+                  <stop offset="100%" stop-color="#1E170A"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="bauble-hang flex flex-col items-center cursor-pointer">
+            <div class="w-px h-24 bg-gradient-to-b from-silver/40 to-champagne/70"></div>
+            <svg width="22" height="26" viewBox="0 0 24 28" fill="none">
+              <rect x="9" y="0" width="6" height="4" rx="1" fill="#C8C5BE"/>
+              <circle cx="12" cy="15" r="10" fill="url(#baubleRuby)" stroke="#C95B69" stroke-width="0.7"/>
+              <defs>
+                <radialGradient id="baubleRuby" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#C95B69"/>
+                  <stop offset="55%" stop-color="#6B1420"/>
+                  <stop offset="100%" stop-color="#1C060A"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div class="flex gap-8 pointer-events-auto">
+          <div class="bauble-hang flex flex-col items-center cursor-pointer">
+            <div class="w-px h-20 bg-gradient-to-b from-champagne/40 to-champagne/80"></div>
+            <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+              <path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z" fill="#E7CF7F"/>
+            </svg>
+          </div>
+          <div class="bauble-hang flex flex-col items-center cursor-pointer">
+            <div class="w-px h-12 bg-gradient-to-b from-silver/40 to-silver/70"></div>
+            <svg width="26" height="30" viewBox="0 0 26 30" fill="none">
+              <rect x="10" y="0" width="6" height="4" rx="1" fill="#D4AF37"/>
+              <circle cx="13" cy="16" r="11" fill="url(#baublePine)" stroke="#285443" stroke-width="0.8"/>
+              <defs>
+                <radialGradient id="baublePine" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#3F7A63"/>
+                  <stop offset="55%" stop-color="#163026"/>
+                  <stop offset="100%" stop-color="#07100D"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-charcoal/90 border border-champagne/35 text-xs font-mono tracking-widest uppercase text-champagne mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-champagne star-twinkle"></span>
+        Sistema Visual · Mono Escuro de Natal
+      </span>
+      <h1 class="font-display text-5xl sm:text-7xl font-semibold tracking-tight text-frost leading-[1.03] max-w-4xl mx-auto">
+        Noël <span class="italic font-normal text-champagne-soft">Noir</span> Design System
+      </h1>
+      <p class="mt-5 text-silver text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+        Base visual escura, sofisticada e interativa para o seu e-commerce natalino — com paleta monocromática em obsidiana, champagne dourado, neve animada, trenó e todos os componentes prontos antes da montagem da loja.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="#hero-preview" class="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-champagne text-obsidian font-semibold text-sm hover:bg-champagne-soft transition shadow-lg shadow-champagne/20">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          Explorar Componentes
+        </a>
+        <a href="#tokens" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-charcoal border border-slateborder text-frost text-sm font-medium hover:border-champagne/60 transition">
+          <i data-lucide="palette" class="w-4 h-4 text-champagne"></i>
+          Tokens &amp; Paleta
+        </a>
+      </div>
+    </section>
+
+    <!-- 1. EFEITOS & ENFEITES DE NATAL -->
+    <section id="efeitos" class="py-12">
+      <div class="ornament-line mb-4"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">01 · Atmosfera &amp; Enfeites</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Painel de Efeitos Natalinos</h2>
+          <p class="text-ash text-sm mt-1">Controle em tempo real os enfeites inspirados em bibliotecas e demos web leves (Canvas + CSS/SVG puro).</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Snow toggle -->
+        <div class="card-nocturne rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between">
+            <div class="w-10 h-10 rounded-xl bg-graphite border border-slateborder flex items-center justify-center text-frost">
+              <i data-lucide="snowflake" class="w-5 h-5"></i>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-snow" class="sr-only peer" checked />
+              <div class="w-11 h-6 bg-obsidian border border-slateborder rounded-full peer peer-checked:bg-champagne/25 peer-checked:border-champagne after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-ash after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5 peer-checked:after:bg-champagne"></div>
+            </label>
+          </div>
+          <div>
+            <h3 class="font-medium text-frost">Flocos de Neve</h3>
+            <p class="text-xs text-ash mt-1">Canvas leve com parallax suave. Ajuste a intensidade:</p>
+            <input type="range" id="snow-intensity" min="20" max="120" value="65" class="w-full mt-3 accent-champagne cursor-pointer" />
+            <div class="flex justify-between text-[10px] font-mono text-ash mt-1">
+              <span>Leve</span><span id="snow-count-label">65 flocos</span><span>Nevasca</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lights toggle -->
+        <div class="card-nocturne rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between">
+            <div class="w-10 h-10 rounded-xl bg-graphite border border-slateborder flex items-center justify-center text-champagne">
+              <i data-lucide="lightbulb" class="w-5 h-5"></i>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-lights" class="sr-only peer" checked />
+              <div class="w-11 h-6 bg-obsidian border border-slateborder rounded-full peer peer-checked:bg-champagne/25 peer-checked:border-champagne after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-ash after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5 peer-checked:after:bg-champagne"></div>
+            </label>
+          </div>
+          <div>
+            <h3 class="font-medium text-frost">Piscas Minimalistas</h3>
+            <p class="text-xs text-ash mt-1">Cordão superior de luzes quentes (champagne, neve e rubi) em CSS puro.</p>
+          </div>
+        </div>
+
+        <!-- Sleigh toggle -->
+        <div class="card-nocturne rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between">
+            <div class="w-10 h-10 rounded-xl bg-graphite border border-slateborder flex items-center justify-center text-champagne-soft">
+              <i data-lucide="wind" class="w-5 h-5"></i>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-sleigh" class="sr-only peer" checked />
+              <div class="w-11 h-6 bg-obsidian border border-slateborder rounded-full peer peer-checked:bg-champagne/25 peer-checked:border-champagne after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-ash after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5 peer-checked:after:bg-champagne"></div>
+            </label>
+          </div>
+          <div>
+            <h3 class="font-medium text-frost">Trenó &amp; Renas</h3>
+            <p class="text-xs text-ash mt-1">Silhueta vetorial (SVG) cruzando o topo da tela com rastro de estrelinhas.</p>
+          </div>
+        </div>
+
+        <!-- Stars / Sparkle burst -->
+        <div class="card-nocturne rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between">
+            <div class="w-10 h-10 rounded-xl bg-graphite border border-slateborder flex items-center justify-center text-ruby-bright">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-ruby/25 text-frost border border-ruby/50">Interativo</span>
+          </div>
+          <div>
+            <h3 class="font-medium text-frost">Bolinhas &amp; Estrelinhas</h3>
+            <p class="text-xs text-ash mt-1">Passe o mouse nas bolinhas do topo para balançar ou dispare uma chuva de estrelas.</p>
+            <button type="button" id="burst-stars-btn" class="mt-3 w-full py-2 rounded-lg text-xs font-medium bg-graphite border border-champagne/40 text-champagne hover:bg-champagne hover:text-obsidian transition">
+              Disparar Estrelinhas ✨
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PALETA DE CORES & TIPOGRAFIA -->
+    <section id="tokens" class="py-14">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">02 · Fundamentos</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Paleta Mono Escura &amp; Tipografia</h2>
+        <p class="text-ash text-sm mt-1">Clique em qualquer cor para copiar o código hexadecimal.</p>
+      </div>
+
+      <!-- Color Swatches -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 mb-12" id="palette-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Typography Scale -->
+      <div class="card-nocturne rounded-2xl p-6 sm:p-8 noise-surface">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Font Families -->
+          <div class="space-y-6 lg:border-r lg:border-slateborder lg:pr-8">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-champagne">Display / Títulos</span>
+              <p class="font-display text-4xl font-semibold text-frost mt-1">Cormorant Garamond</p>
+              <p class="text-xs text-ash mt-1">Pesos: 400 (Regular), 500, 600, 700 · Itálico editorial</p>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-champagne">Interface / Corpo</span>
+              <p class="font-sans text-2xl font-medium text-frost mt-1">Inter</p>
+              <p class="text-xs text-ash mt-1">Pesos: 300 (Light), 400, 500, 600, 700</p>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-champagne">Preços / Tokens / SKU</span>
+              <p class="font-mono text-xl font-medium text-frost mt-1">JetBrains Mono</p>
+              <p class="text-xs text-ash mt-1">Pesos: 400, 500, 600 · Alinhamento tabular</p>
+            </div>
+          </div>
+
+          <!-- Hierarchy Scale -->
+          <div class="lg:col-span-2 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-slateborder/70 pb-3 gap-2">
+              <span class="font-display text-4xl sm:text-5xl font-semibold">Magia em Cada Detalhe</span>
+              <span class="font-mono text-xs text-ash shrink-0">H1 · 48px / 600</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-slateborder/70 pb-3 gap-2">
+              <span class="font-display text-3xl font-medium">Coleção Inverno Escuro</span>
+              <span class="font-mono text-xs text-ash shrink-0">H2 · 32px / 500</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-slateborder/70 pb-3 gap-2">
+              <span class="font-sans text-xl font-semibold">Árvore Imperial 2,10m</span>
+              <span class="font-mono text-xs text-ash shrink-0">H3 · 20px / 600</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-slateborder/70 pb-3 gap-2">
+              <span class="text-silver text-base font-light max-w-md">Iluminação quente, esferas foscas e veludo para transformar sua noite de Natal.</span>
+              <span class="font-mono text-xs text-ash shrink-0">Body · 16px / 300</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <span class="font-mono text-lg text-champagne">R$ 289,90 <span class="text-ash line-through text-sm ml-2">R$ 349,90</span></span>
+              <span class="font-mono text-xs text-ash shrink-0">Price Mono · 18px / 500</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HERO COM BANNERS ROTATIVOS -->
+    <section id="hero-preview" class="py-14">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">03 · Vitrine Principal</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Hero com Banners Rotativos</h2>
+        <p class="text-ash text-sm mt-1">Componente de carrossel com auto-play, pausa ao passar o mouse, setas e indicadores.</p>
+      </div>
+
+      <div id="hero-carousel" class="relative rounded-3xl overflow-hidden border border-slateborder bg-nocturne min-h-[340px] sm:min-h-[390px] flex items-center">
+        <!-- Slides rendered via JS -->
+        <div id="hero-slides-container" class="w-full h-full relative"></div>
+
+        <!-- Prev / Next arrows -->
+        <button type="button" id="hero-prev" aria-label="Banner anterior" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-obsidian/70 border border-slateborder hover:border-champagne text-frost flex items-center justify-center backdrop-blur-md transition z-20">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button type="button" id="hero-next" aria-label="Próximo banner" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-obsidian/70 border border-slateborder hover:border-champagne text-frost flex items-center justify-center backdrop-blur-md transition z-20">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Dots -->
+        <div id="hero-dots" class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20"></div>
+      </div>
+    </section>
+
+    <!-- 4. BOTÕES & LABORATÓRIO DE HOVER -->
+    <section id="botoes" class="py-14">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">04 · Ações &amp; Micro-interações</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Botões &amp; Efeitos de Hover</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Button variants -->
+        <div class="card-nocturne rounded-2xl p-6 space-y-6">
+          <h3 class="text-sm font-mono uppercase tracking-wider text-ash">Variantes de Botão</h3>
+          <div class="flex flex-wrap gap-3 items-center">
+            <button type="button" class="btn-shimmer px-5 py-2.5 rounded-xl bg-champagne text-obsidian font-semibold text-sm hover:bg-champagne-soft transition shadow-md shadow-champagne/20">
+              Primary Gold
+            </button>
+            <button type="button" class="px-5 py-2.5 rounded-xl bg-ruby text-frost font-medium text-sm hover:bg-ruby-bright transition border border-ruby-bright/40">
+              Festivo Rubi
+            </button>
+            <button type="button" class="px-5 py-2.5 rounded-xl bg-transparent border border-champagne/50 text-champagne font-medium text-sm hover:bg-champagne/10 transition">
+              Secondary Outline
+            </button>
+            <button type="button" class="px-5 py-2.5 rounded-xl bg-graphite text-frost font-medium text-sm hover:bg-slateborder transition">
+              Tonal Dark
+            </button>
+            <button type="button" class="px-4 py-2.5 rounded-xl text-silver hover:text-champagne hover:bg-white/5 text-sm font-medium transition">
+              Ghost
+            </button>
+            <button type="button" disabled class="px-5 py-2.5 rounded-xl bg-charcoal border border-slateborder text-ash/50 text-sm cursor-not-allowed">
+              Desabilitado
+            </button>
+          </div>
+
+          <div class="border-t border-slateborder pt-5">
+            <h3 class="text-sm font-mono uppercase tracking-wider text-ash mb-3">Controle Adicionar / Retirar (Quantidade)</h3>
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="inline-flex items-center rounded-xl bg-obsidian border border-slateborder p-1">
+                <button type="button" id="demo-qty-minus" class="w-9 h-9 rounded-lg hover:bg-graphite text-silver hover:text-frost flex items-center justify-center transition" aria-label="Diminuir">
+                  <i data-lucide="minus" class="w-4 h-4"></i>
+                </button>
+                <span id="demo-qty-val" class="w-10 text-center font-mono text-sm font-medium text-frost">1</span>
+                <button type="button" id="demo-qty-plus" class="w-9 h-9 rounded-lg hover:bg-graphite text-champagne hover:text-champagne-soft flex items-center justify-center transition" aria-label="Aumentar">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <button type="button" id="demo-add-load" class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-pine border border-pine-glow text-frost text-sm font-medium hover:bg-pine-glow transition">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span>Adicionar ao Carrinho</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hover Lab -->
+        <div class="card-nocturne rounded-2xl p-6">
+          <h3 class="text-sm font-mono uppercase tracking-wider text-ash mb-4">Laboratório de Hover (Passe o mouse)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="glow-border-card rounded-xl p-4 cursor-pointer transition hover:border-champagne/60">
+              <i data-lucide="sun" class="w-5 h-5 text-champagne mb-2"></i>
+              <h4 class="text-sm font-medium">Spotlight Dourado</h4>
+              <p class="text-xs text-ash mt-1">Luz radial acompanha a posição do cursor.</p>
+            </div>
+            <div class="group rounded-xl p-4 bg-nocturne border border-slateborder cursor-pointer transition duration-300 hover:-translate-y-1.5 hover:border-ruby-bright/70 hover:shadow-[0_12px_28px_-10px_rgba(139,30,45,0.65)]">
+              <i data-lucide="arrow-up-right" class="w-5 h-5 text-ruby-bright mb-2 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+              <h4 class="text-sm font-medium">Lift &amp; Ruby Glow</h4>
+              <p class="text-xs text-ash mt-1">Elevação sutil com sombra rubi aveludada.</p>
+            </div>
+            <div class="group rounded-xl p-4 bg-nocturne border border-slateborder cursor-pointer overflow-hidden relative">
+              <span class="relative z-10 flex items-center justify-between">
+                <span class="text-sm font-medium">Cortina Metálica</span>
+                <i data-lucide="sparkles" class="w-4 h-4 text-champagne"></i>
+              </span>
+              <p class="relative z-10 text-xs text-ash mt-1">Varredura translúcida ao passar o mouse.</p>
+              <div class="absolute inset-0 bg-gradient-to-r from-champagne/0 via-champagne/15 to-champagne/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+            </div>
+            <div class="group rounded-xl p-4 bg-nocturne border border-slateborder cursor-pointer flex items-center gap-3 hover:border-pine-glow">
+              <div class="bauble-hang w-9 h-9 rounded-full bg-gradient-to-br from-champagne-soft to-champagne/30 flex items-center justify-center text-obsidian shrink-0">
+                <i data-lucide="gift" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-medium">Bauble Swing</h4>
+                <p class="text-xs text-ash mt-0.5">Balanço de pêndulo suave.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CARDS DE PRODUTO & SESSÃO "VEJA MAIS" -->
+    <section id="cards" class="py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">05 · E-commerce</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Cards de Produto</h2>
+          <p class="text-ash text-sm mt-1">Clique em "Adicionar" para testar o carrinho ao vivo logo abaixo.</p>
+        </div>
+        <button type="button" id="ver-mais-btn" class="inline-flex items-center gap-2 text-sm text-champagne hover:text-champagne-soft font-medium group">
+          <span>Veja mais da coleção</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="product-cards-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 6. INPUTS, TEXTURA, RADIO, CHECKBOX -->
+    <section id="formularios" class="py-14">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">06 · Formulários</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Inputs com Textura, Radio &amp; Checkbox</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Inputs -->
+        <div class="lg:col-span-2 card-nocturne rounded-2xl p-6 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-default" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Nome completo</label>
+              <div class="relative">
+                <i data-lucide="user" class="w-4 h-4 text-ash absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="input-default" type="text" placeholder="Ex: Marina Silva" class="noise-surface w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian border border-slateborder text-frost placeholder:text-ash/60 text-sm focus:outline-none focus:border-champagne focus:ring-2 focus:ring-champagne/20 transition" />
+              </div>
+            </div>
+            <div>
+              <label for="input-cupom" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Cupom Natalino (Sucesso)</label>
+              <div class="relative">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="input-cupom" type="text" value="NATAL15" class="noise-surface w-full pl-10 pr-4 py-2.5 rounded-xl bg-pine/20 border border-pine-glow text-frost font-mono text-sm focus:outline-none focus:border-emerald-400 transition" />
+              </div>
+            </div>
+            <div>
+              <label for="input-erro" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">CEP (Estado de Erro)</label>
+              <div class="relative">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-ruby-bright absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="input-erro" type="text" value="00000" class="noise-surface w-full pl-10 pr-4 py-2.5 rounded-xl bg-ruby/10 border border-ruby-bright/70 text-frost font-mono text-sm focus:outline-none transition" />
+              </div>
+              <p class="text-[11px] text-ruby-bright mt-1">Informe um CEP válido com 8 dígitos.</p>
+            </div>
+            <div>
+              <label for="input-select" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Categoria de Presente</label>
+              <select id="input-select" class="noise-surface w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slateborder text-frost text-sm focus:outline-none focus:border-champagne transition">
+                <option>Decoração de Mesa</option>
+                <option>Bolinhas Artesanais</option>
+                <option>Iluminação Quente</option>
+                <option>Guirlandas &amp; Portas</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="input-msg" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Cartão de Mensagem (Textarea)</label>
+            <textarea id="input-msg" rows="2" maxlength="140" placeholder="Escreva sua dedicatória de Natal..." class="noise-surface w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slateborder text-frost placeholder:text-ash/60 text-sm focus:outline-none focus:border-champagne focus:ring-2 focus:ring-champagne/20 transition resize-none"></textarea>
+            <div class="text-right font-mono text-[11px] text-ash mt-1"><span id="char-count">0</span>/140</div>
+          </div>
+        </div>
+
+        <!-- Radio & Checkbox -->
+        <div class="card-nocturne rounded-2xl p-6 space-y-6">
+          <div>
+            <h3 class="text-xs font-mono uppercase tracking-wider text-champagne mb-3">Radio Button · Embalagem</h3>
+            <div class="space-y-2.5">
+              <label class="flex items-center gap-3 p-2.5 rounded-xl bg-obsidian/70 border border-slateborder hover:border-champagne/40 cursor-pointer transition">
+                <input type="radio" name="embalagem" value="veludo" class="custom-radio" checked />
+                <div class="text-sm">
+                  <span class="text-frost block">Caixa Veludo Noir</span>
+                  <span class="text-[11px] text-ash">Laço dourado · + R$ 19,90</span>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-2.5 rounded-xl bg-obsidian/70 border border-slateborder hover:border-champagne/40 cursor-pointer transition">
+                <input type="radio" name="embalagem" value="padrao" class="custom-radio" />
+                <div class="text-sm">
+                  <span class="text-frost block">Kraft Minimalista</span>
+                  <span class="text-[11px] text-ash">Cortesia da loja</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="border-t border-slateborder pt-5">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-champagne mb-3">Checkbox · Filtros</h3>
+            <div class="space-y-2.5 text-sm text-silver">
+              <label class="flex items-center gap-3 cursor-pointer hover:text-frost transition">
+                <input type="checkbox" class="custom-check" checked />
+                <span>Somente Edição Limitada</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer hover:text-frost transition">
+                <input type="checkbox" class="custom-check" />
+                <span>Frete Expresso até 24/12</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer hover:text-frost transition">
+                <input type="checkbox" class="custom-check" checked />
+                <span>Acabamento Champagne Gold</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CARRINHO & CHECKOUT -->
+    <section id="carrinho" class="py-14">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">07 · Conversão</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Carrinho &amp; Checkout</h2>
+        <p class="text-ash text-sm mt-1">Adicione ou retire itens diretamente e teste o cupom <code class="font-mono text-champagne">NATAL15</code>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Cart Items -->
+        <div class="lg:col-span-2 card-nocturne rounded-2xl p-6">
+          <div class="flex items-center justify-between pb-4 border-b border-slateborder">
+            <h3 class="font-medium text-frost flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-champagne"></i>
+              Sua Sacola de Natal
+            </h3>
+            <span id="cart-items-label" class="font-mono text-xs text-ash">2 itens</span>
+          </div>
+
+          <div id="cart-list" class="divide-y divide-slateborder/70">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Checkout Summary -->
+        <div class="card-nocturne rounded-2xl p-6 flex flex-col justify-between gap-6 noise-surface">
+          <div class="space-y-4">
+            <h3 class="font-medium text-frost flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-champagne"></i>
+              Resumo do Checkout
+            </h3>
+
+            <!-- Coupon -->
+            <div class="flex gap-2">
+              <input id="coupon-input" type="text" placeholder="Cupom (ex: NATAL15)" class="flex-1 px-3 py-2 rounded-xl bg-obsidian border border-slateborder text-frost font-mono text-xs uppercase focus:outline-none focus:border-champagne" />
+              <button type="button" id="apply-coupon-btn" class="px-3.5 py-2 rounded-xl bg-graphite border border-champagne/40 text-champagne text-xs font-medium hover:bg-champagne hover:text-obsidian transition">
+                Aplicar
+              </button>
+            </div>
+
+            <div class="space-y-2 text-sm border-t border-slateborder pt-4">
+              <div class="flex justify-between text-silver">
+                <span>Subtotal</span>
+                <span id="cart-subtotal" class="font-mono">R$ 0,00</span>
+              </div>
+              <div class="flex justify-between text-silver">
+                <span>Desconto</span>
+                <span id="cart-discount" class="font-mono text-emerald-400">- R$ 0,00</span>
+              </div>
+              <div class="flex justify-between text-silver">
+                <span>Frete</span>
+                <span id="cart-shipping" class="font-mono text-champagne">Grátis</span>
+              </div>
+              <div class="flex justify-between text-frost font-semibold text-base pt-3 border-t border-slateborder">
+                <span>Total</span>
+                <span id="cart-total" class="font-mono text-champagne">R$ 0,00</span>
+              </div>
+            </div>
+
+            <!-- Payment radios -->
+            <div class="grid grid-cols-2 gap-2 pt-2">
+              <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-obsidian border border-slateborder has-[:checked]:border-champagne cursor-pointer text-xs">
+                <input type="radio" name="pagamento" value="pix" class="sr-only" checked />
+                <i data-lucide="qr-code" class="w-4 h-4 text-champagne"></i>
+                <span>PIX (-5%)</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-obsidian border border-slateborder has-[:checked]:border-champagne cursor-pointer text-xs">
+                <input type="radio" name="pagamento" value="cartao" class="sr-only" />
+                <i data-lucide="credit-card" class="w-4 h-4 text-silver"></i>
+                <span>Cartão 6x</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" id="checkout-btn" class="btn-shimmer w-full py-3 rounded-xl bg-champagne text-obsidian font-semibold text-sm hover:bg-champagne-soft transition flex items-center justify-center gap-2">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            Finalizar Pedido (Simulação)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ICONOGRAFIA & REDES SOCIAIS -->
+    <section id="iconografia" class="py-14">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">08 · Linguagem Visual</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">Iconografia &amp; Redes Sociais</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 card-nocturne rounded-2xl p-6">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-ash mb-4">Ícones Natalinos &amp; E-commerce (stroke 1.75px)</h3>
+          <div class="grid grid-cols-4 sm:grid-cols-6 gap-3">
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="snowflake" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">snow</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="star" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">star</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="gift" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">gift</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="tree-pine" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">pine</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="sparkles" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">sparkle</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="bell" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">bell</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">bag</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="heart" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">wish</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="truck" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">frete</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="credit-card" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">card</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="shield-check" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">seguro</span></div>
+            <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian border border-slateborder hover:border-champagne/60 hover:text-champagne transition"><i data-lucide="search" class="w-5 h-5"></i><span class="text-[10px] font-mono text-ash">busca</span></div>
+          </div>
+        </div>
+
+        <div class="card-nocturne rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xs font-mono uppercase tracking-wider text-ash mb-4">Redes Sociais</h3>
+            <p class="text-sm text-silver mb-5">Botões circulares minimalistas com borda dourada no hover para rodapé e header.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-social="Instagram" class="social-btn w-11 h-11 rounded-full bg-obsidian border border-slateborder hover:border-champagne hover:text-champagne hover:-translate-y-1 flex items-center justify-center transition">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </button>
+            <button type="button" data-social="YouTube" class="social-btn w-11 h-11 rounded-full bg-obsidian border border-slateborder hover:border-ruby-bright hover:text-ruby-bright hover:-translate-y-1 flex items-center justify-center transition">
+              <i data-lucide="youtube" class="w-5 h-5"></i>
+            </button>
+            <button type="button" data-social="WhatsApp" class="social-btn w-11 h-11 rounded-full bg-obsidian border border-slateborder hover:border-emerald-400 hover:text-emerald-400 hover:-translate-y-1 flex items-center justify-center transition">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </button>
+            <button type="button" data-social="Facebook" class="social-btn w-11 h-11 rounded-full bg-obsidian border border-slateborder hover:border-champagne hover:text-champagne hover:-translate-y-1 flex items-center justify-center transition">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </button>
+            <button type="button" data-social="Compartilhar" class="social-btn w-11 h-11 rounded-full bg-obsidian border border-slateborder hover:border-champagne hover:text-champagne hover:-translate-y-1 flex items-center justify-center transition">
+              <i data-lucide="share-2" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ ACCORDION -->
+    <section id="faq" class="py-14">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">09 · Suporte</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-1">FAQ (Accordion)</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-container">
+          <div class="faq-item card-nocturne rounded-2xl overflow-hidden open">
+            <button type="button" class="faq-trigger w-full px-6 py-4 flex items-center justify-between text-left gap-4">
+              <span class="font-medium text-frost text-sm sm:text-base">Os pedidos chegam antes da noite de Natal?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-champagne shrink-0"></i>
+            </button>
+            <div class="faq-body px-6">
+              <p class="pb-4 text-sm text-silver font-light leading-relaxed">Sim! Para compras confirmadas até 18/12 nas capitais, garantimos entrega expressa com embalagem protegida para enfeites frágeis.</p>
+            </div>
+          </div>
+
+          <div class="faq-item card-nocturne rounded-2xl overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-4 flex items-center justify-between text-left gap-4">
+              <span class="font-medium text-frost text-sm sm:text-base">Como funcionam os efeitos natalinos sem pesar o site?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-champagne shrink-0"></i>
+            </button>
+            <div class="faq-body px-6">
+              <p class="pb-4 text-sm text-silver font-light leading-relaxed">A neve usa um único <code>&lt;canvas&gt;</code> leve com <code>requestAnimationFrame</code>, enquanto piscas, estrelas e o trenó usam apenas CSS/SVG acelerado por GPU e podem ser desligados pelo visitante.</p>
+            </div>
+          </div>
+
+          <div class="faq-item card-nocturne rounded-2xl overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-4 flex items-center justify-between text-left gap-4">
+              <span class="font-medium text-frost text-sm sm:text-base">Posso trocar as cores depois de aprovar o Design System?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-champagne shrink-0"></i>
+            </button>
+            <div class="faq-body px-6">
+              <p class="pb-4 text-sm text-silver font-light leading-relaxed">Com certeza. Toda a paleta está organizada em variáveis CSS (<code>:root</code>) — basta trocar o hex de <code>--accent-gold</code> ou <code>--bg-obsidian</code> para atualizar a loja inteira.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. NEWSLETTER -->
+    <section id="newsletter" class="py-14">
+      <div class="relative rounded-3xl border border-champagne/30 bg-gradient-to-br from-charcoal via-nocturne to-pine/30 p-8 sm:p-12 overflow-hidden noise-surface text-center">
+        <div class="max-w-xl mx-auto relative z-10">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-champagne">10 · Newsletter</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-2">Receba a Coleção de Natal Primeiro</h2>
+          <p class="text-silver text-sm mt-2 font-light">Cadastre seu e-mail para liberar <span class="text-champagne font-mono">15% OFF</span> na primeira compra e alertas de estoque.</p>
+
+          <form id="newsletter-form" class="mt-6 flex flex-col sm:flex-row gap-3">
+            <input id="newsletter-email" type="email" required placeholder="seu@email.com" class="flex-1 px-4 py-3 rounded-xl bg-obsidian/90 border border-slateborder text-frost placeholder:text-ash text-sm focus:outline-none focus:border-champagne focus:ring-2 focus:ring-champagne/20" />
+            <button type="submit" class="btn-shimmer px-6 py-3 rounded-xl bg-champagne text-obsidian font-semibold text-sm hover:bg-champagne-soft transition shrink-0">
+              Quero Meu Cupom
+            </button>
+          </form>
+          <label class="mt-4 inline-flex items-center gap-2 text-xs text-ash cursor-pointer">
+            <input type="checkbox" id="newsletter-consent" class="custom-check" checked required />
+            <span>Concordo em receber novidades sazonais por e-mail.</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slateborder bg-nocturne/90 py-8 text-center text-xs text-ash">
+    <p class="font-display text-base text-frost mb-1">NOËL <span class="text-champagne">NOIR</span></p>
+    <p>Protótipo interativo de Design System · Pronto para evoluir para o e-commerce completo.</p>
+  </footer>
+
+  <script>
+    // ---------- STATE & DATA ----------
+    const PALETTE = [
+      { name: 'Obsidian', role: 'Fundo Principal', hex: '#070709', text: '#F4F1EA' },
+      { name: 'Nocturne', role: 'Superfície Base', hex: '#0D0D11', text: '#F4F1EA' },
+      { name: 'Charcoal', role: 'Cards & Painéis', hex: '#14141A', text: '#F4F1EA' },
+      { name: 'Slate Border', role: 'Divisórias', hex: '#282834', text: '#F4F1EA' },
+      { name: 'Champagne', role: 'Acento Primário', hex: '#D4AF37', text: '#070709' },
+      { name: 'Frost White', role: 'Texto Principal', hex: '#F4F1EA', text: '#070709' },
+      { name: 'Silver Ash', role: 'Texto Secundário', hex: '#C8C5BE', text: '#070709' },
+      { name: 'Ash Muted', role: 'Legendas', hex: '#8A8680', text: '#070709' },
+      { name: 'Ruby Velvet', role: 'Acento Festivo', hex: '#8B1E2D', text: '#F4F1EA' },
+      { name: 'Ruby Bright', role: 'Hover / Alerta', hex: '#B83244', text: '#F4F1EA' },
+      { name: 'Deep Pine', role: 'Acento Secundário', hex: '#163026', text: '#F4F1EA' },
+      { name: 'Pine Glow', role: 'Sucesso / Botão', hex: '#285443', text: '#F4F1EA' }
+    ];
+
+    const HERO_BANNERS = [
+      {
+        tag: 'Edição Limitada 2026',
+        title: 'Noite de Gala em',
+        highlight: 'Obsidiana & Ouro',
+        desc: 'Enfeites artesanais com acabamento fosco e brilho metálico quente para uma decoração inesquecível.',
+        cta: 'Explorar Coleção',
+        bg: 'radial-gradient(circle at 80% 45%, rgba(212,175,55,0.22), transparent 50%), linear-gradient(135deg, #0D0D11 0%, #16161E 100%)',
+        icon: 'star'
+      },
+      {
+        tag: 'Mesa Posta Natalina',
+        title: 'Veludo Rubi &',
+        highlight: 'Cristal Fumê',
+        desc: 'Taças, sousplats escuros e velas aromáticas de pinho e canela prontas para a ceia.',
+        cta: 'Ver Mesa Posta',
+        bg: 'radial-gradient(circle at 82% 40%, rgba(139,30,45,0.34), transparent 52%), linear-gradient(135deg, #0D0D11 0%, #1A0F13 100%)',
+        icon: 'sparkles'
+      },
+      {
+        tag: 'Frete Expresso até 24/12',
+        title: 'Árvores & Luzes',
+        highlight: 'Verde Pinheiro',
+        desc: 'Fios de LED micro-gota em branco quente e pinheiros premium com fácil montagem.',
+        cta: 'Montar Minha Árvore',
+        bg: 'radial-gradient(circle at 80% 50%, rgba(40,84,67,0.42), transparent 55%), linear-gradient(135deg, #0D0D11 0%, #0E1915 100%)',
+        icon: 'tree-pine'
+      }
+    ];
+
+    const PRODUCTS = [
+      { id: 'p1', name: 'Kit 12 Bolinhas Noir Fosco', category: 'Enfeites', price: 149.9, oldPrice: 189.9, badge: 'Mais Vendido', color: '#D4AF37', icon: 'circle-dot' },
+      { id: 'p2', name: 'Guirlanda Pinheiro & Rubi', category: 'Portas', price: 219.9, oldPrice: null, badge: 'Edição Limitada', color: '#B83244', icon: 'flower-2' },
+      { id: 'p3', name: 'Cascata LED Micro-Gota 5m', category: 'Iluminação', price: 89.9, oldPrice: 119.9, badge: '-25%', color: '#E7CF7F', icon: 'sparkles' },
+      { id: 'p4', name: 'Estrela Topo Champagne', category: 'Árvore', price: 129.9, oldPrice: null, badge: 'Novo', color: '#285443', icon: 'star' }
+    ];
+
+    let cart = [
+      { id: 'p1', name: 'Kit 12 Bolinhas Noir Fosco', price: 149.9, qty: 1 },
+      { id: 'p3', name: 'Cascata LED Micro-Gota 5m', price: 89.9, qty: 1 }
+    ];
+    let couponApplied = false;
+    let heroIndex = 0;
+    let heroTimer = null;
+
+    // ---------- HELPERS ----------
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-6', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-6', 'opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+      showToast(`Cor ${text} copiada!`);
+    }
+    function fallbackCopy(text) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(el);
+    }
+
+    // ---------- RENDER PALETTE ----------
+    function renderPalette() {
+      const grid = document.getElementById('palette-grid');
+      grid.innerHTML = PALETTE.map(c => `
+        <button type="button" data-hex="${c.hex}" class="swatch-btn group text-left rounded-2xl overflow-hidden border border-slateborder hover:border-champagne/70 bg-charcoal transition">
+          <div class="h-16 w-full flex items-end justify-end p-2" style="background:${c.hex}">
+            <span class="opacity-0 group-hover:opacity-100 text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/50 text-white transition">Copiar</span>
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-medium text-frost truncate">${c.name}</p>
+            <p class="text-[10px] text-ash truncate">${c.role}</p>
+            <p class="font-mono text-[11px] text-champagne mt-1">${c.hex}</p>
+          </div>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.hex));
+      });
+    }
+
+    // ---------- HERO CAROUSEL ----------
+    function renderHero() {
+      const container = document.getElementById('hero-slides-container');
+      const dots = document.getElementById('hero-dots');
+      const b = HERO_BANNERS[heroIndex];
+      container.innerHTML = `
+        <div class="w-full min-h-[340px] sm:min-h-[390px] p-8 sm:p-14 flex flex-col md:flex-row items-center justify-between gap-8 transition-all duration-500" style="background:${b.bg}">
+          <div class="max-w-xl text-left">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest bg-black/35 border border-champagne/40 text-champagne mb-4">${b.tag}</span>
+            <h3 class="font-display text-4xl sm:text-5xl font-semibold text-frost leading-tight">
+              ${b.title} <span class="italic text-champagne-soft">${b.highlight}</span>
+            </h3>
+            <p class="mt-3 text-silver text-sm sm:text-base font-light leading-relaxed">${b.desc}</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#cards" class="btn-shimmer px-5 py-2.5 rounded-xl bg-champagne text-obsidian font-semibold text-sm hover:bg-champagne-soft transition">${b.cta}</a>
+              <span class="px-4 py-2.5 rounded-xl bg-obsidian/50 border border-slateborder text-xs font-mono text-silver flex items-center">Banner ${heroIndex + 1} / ${HERO_BANNERS.length}</span>
+            </div>
+          </div>
+          <div class="hidden md:flex items-center justify-center w-48 h-48 rounded-full border border-champagne/30 bg-obsidian/40 backdrop-blur-sm relative">
+            <div class="absolute inset-3 rounded-full border border-dashed border-champagne/25 animate-[spin_28s_linear_infinite]"></div>
+            <i data-lucide="${b.icon}" class="w-16 h-16 text-champagne"></i>
+          </div>
+        </div>
+      `;
+      dots.innerHTML = HERO_BANNERS.map((_, i) => `
+        <button type="button" aria-label="Ir para banner ${i + 1}" data-slide="${i}" class="h-2 rounded-full transition-all ${i === heroIndex ? 'w-7 bg-champagne' : 'w-2 bg-silver/40 hover:bg-silver'}"></button>
+      `).join('');
+      dots.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          heroIndex = Number(btn.dataset.slide);
+          renderHero();
+          lucide.createIcons();
+        });
+      });
+    }
+
+    function startHeroAuto() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => {
+        heroIndex = (heroIndex + 1) % HERO_BANNERS.length;
+        renderHero();
+        lucide.createIcons();
+      }, 5200);
+    }
+
+    // ---------- PRODUCTS ----------
+    function renderProducts() {
+      const grid = document.getElementById('product-cards-grid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <article class="card-nocturne rounded-2xl overflow-hidden flex flex-col group">
+          <div class="relative h-44 flex items-center justify-center overflow-hidden noise-surface" style="background: radial-gradient(circle at 50% 45%, ${p.color}30, #0D0D11 72%);">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-obsidian/80 border border-champagne/40 text-champagne">${p.badge}</span>
+            <button type="button" class="wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-obsidian/70 border border-slateborder flex items-center justify-center text-silver hover:text-ruby-bright hover:border-ruby-bright transition" aria-label="Favoritar">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+            </button>
+            <div class="w-20 h-20 rounded-full border border-white/10 flex items-center justify-center transition-transform duration-500 group-hover:scale-110" style="background: radial-gradient(circle at 35% 30%, ${p.color}, #0A0A0D 80%); box-shadow: 0 12px 28px -8px ${p.color}66;">
+              <i data-lucide="${p.icon}" class="w-8 h-8 text-obsidian/80"></i>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-ash">${p.category}</span>
+              <h3 class="font-medium text-frost text-sm mt-1 group-hover:text-champagne transition">${p.name}</h3>
+            </div>
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                ${p.oldPrice ? `<span class="block font-mono text-[11px] text-ash line-through">${formatBRL(p.oldPrice)}</span>` : ''}
+                <span class="font-mono text-base font-medium text-champagne">${formatBRL(p.price)}</span>
+              </div>
+              <button type="button" data-add="${p.id}" class="add-cart-btn btn-shimmer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-graphite border border-champagne/40 text-xs font-medium text-frost hover:bg-champagne hover:text-obsidian transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.add-cart-btn').forEach(btn => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.add));
+      });
+      grid.querySelectorAll('.wish-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('text-ruby-bright');
+          btn.classList.toggle('border-ruby-bright');
+          showToast('Lista de desejos atualizada!');
+        });
+      });
+    }
+
+    // ---------- CART ----------
+    function addToCart(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find(i => i.id === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      renderCart();
+      showToast(`${prod.name} adicionado!`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cart-list');
+      const totalCount = cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById('nav-cart-count').textContent = totalCount;
+      document.getElementById('cart-items-label').textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'itens'}`;
+
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="py-10 text-center text-sm text-ash">Sua sacola está vazia. Adicione um produto acima para testar.</div>`;
+      } else {
+        list.innerHTML = cart.map(item => `
+          <div class="py-4 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <h4 class="text-sm font-medium text-frost truncate">${item.name}</h4>
+              <p class="font-mono text-xs text-champagne mt-0.5">${formatBRL(item.price)} cada</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="inline-flex items-center rounded-lg bg-obsidian border border-slateborder p-0.5">
+                <button type="button" data-qty-id="${item.id}" data-delta="-1" class="cart-qty-btn w-7 h-7 rounded hover:bg-graphite text-silver hover:text-frost flex items-center justify-center">−</button>
+                <span class="w-7 text-center font-mono text-xs">${item.qty}</span>
+                <button type="button" data-qty-id="${item.id}" data-delta="1" class="cart-qty-btn w-7 h-7 rounded hover:bg-graphite text-champagne flex items-center justify-center">+</button>
+              </div>
+              <button type="button" data-remove="${item.id}" class="cart-remove-btn text-ash hover:text-ruby-bright transition p-1" aria-label="Remover item">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const discount = couponApplied ? subtotal * 0.15 : 0;
+      const shipping = subtotal > 200 || subtotal === 0 ? 0 : 24.9;
+      const total = Math.max(0, subtotal - discount + shipping);
+
+      document.getElementById('cart-subtotal').textContent = formatBRL(subtotal);
+      document.getElementById('cart-discount').textContent = `- ${formatBRL(discount)}`;
+      document.getElementById('cart-shipping').textContent = shipping === 0 ? 'Grátis' : formatBRL(shipping);
+      document.getElementById('cart-total').textContent = formatBRL(total);
+
+      list.querySelectorAll('.cart-qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => updateQty(btn.dataset.qtyId, Number(btn.dataset.delta)));
+      });
+      list.querySelectorAll('.cart-remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cart = cart.filter(i => i.id !== btn.dataset.remove);
+          renderCart();
+          showToast('Item removido da sacola.');
+        });
+      });
+      lucide.createIcons();
+    }
+
+    // ---------- SNOWFALL CANVAS ----------
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    let snowEnabled = true;
+    let targetFlakes = 65;
+    let sparklesBurst = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createFlake() {
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 2.4 + 0.9,
+        d: Math.random() * 0.9 + 0.35,
+        drift: Math.random() * 0.6 - 0.3,
+        alpha: Math.random() * 0.55 + 0.25
+      };
+    }
+
+    function syncFlakeCount() {
+      while (flakes.length < targetFlakes) {
+        const f = createFlake();
+        f.y = Math.random() * canvas.height;
+        flakes.push(f);
+      }
+      if (flakes.length > targetFlakes) flakes.length = targetFlakes;
+    }
+
+    function triggerSparkleBurst() {
+      for (let i = 0; i < 42; i++) {
+        sparklesBurst.push({
+          x: canvas.width * 0.5 + (Math.random() * 240 - 120),
+          y: canvas.height * 0.32,
+          vx: (Math.random() - 0.5) * 7,
+          vy: (Math.random() - 0.8) * 6,
+          size: Math.random() * 4 + 2,
+          alpha: 1,
+          color: i % 3 === 0 ? '#D4AF37' : i % 3 === 1 ? '#F4F1EA' : '#C95B69'
+        });
+      }
+    }
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (snowEnabled) {
+        flakes.forEach(f => {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(244, 241, 234, ${f.alpha})`;
+          ctx.fill();
+
+          f.y += f.d;
+          f.x += f.drift + Math.sin(f.y * 0.01) * 0.25;
+
+          if (f.y > canvas.height + 6) {
+            f.y = -6;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 6) f.x = -6;
+          if (f.x < -6) f.x = canvas.width + 6;
+        });
+      }
+
+      // Draw burst stars
+      for (let i = sparklesBurst.length - 1; i >= 0; i--) {
+        const s = sparklesBurst[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.12;
+        s.alpha -= 0.016;
+        if (s.alpha <= 0) {
+          sparklesBurst.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = s.alpha;
+        ctx.beginPath();
+        for (let k = 0; k < 4; k++) {
+          ctx.lineTo(0, -s.size);
+          ctx.lineTo(s.size * 0.35, -s.size * 0.35);
+          ctx.rotate(Math.PI / 2);
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateSnow);
+    }
+
+    // ---------- INIT & EVENTS ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPalette();
+      renderHero();
+      renderProducts();
+      renderCart();
+      lucide.createIcons();
+
+      resizeCanvas();
+      syncFlakeCount();
+      animateSnow();
+      startHeroAuto();
+
+      window.addEventListener('resize', resizeCanvas);
+
+      // Navbar Dropdown
+      const ddBtn = document.getElementById('nav-dropdown-btn');
+      const ddMenu = document.getElementById('nav-dropdown-menu');
+      const ddChev = document.getElementById('nav-dropdown-chevron');
+      ddBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        ddMenu.classList.toggle('hidden');
+        ddChev.classList.toggle('rotate-180');
+      });
+      document.addEventListener('click', () => {
+        ddMenu.classList.add('hidden');
+        ddChev.classList.remove('rotate-180');
+      });
+      ddMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        ddMenu.classList.add('hidden');
+        ddChev.classList.remove('rotate-180');
+      }));
+
+      // FX Toggles
+      const snowToggle = document.getElementById('toggle-snow');
+      const quickSnow = document.getElementById('quick-snow-toggle');
+      const setSnow = (val) => {
+        snowEnabled = val;
+        snowToggle.checked = val;
+        canvas.style.opacity = val ? '1' : '0.9';
+        quickSnow.classList.toggle('opacity-50', !val);
+      };
+      snowToggle.addEventListener('change', (e) => setSnow(e.target.checked));
+      quickSnow.addEventListener('click', () => setSnow(!snowEnabled));
+
+      document.getElementById('snow-intensity').addEventListener('input', (e) => {
+        targetFlakes = Number(e.target.value);
+        document.getElementById('snow-count-label').textContent = `${targetFlakes} flocos`;
+        syncFlakeCount();
+      });
+
+      document.getElementById('toggle-lights').addEventListener('change', (e) => {
+        document.getElementById('fairy-lights').style.opacity = e.target.checked ? '1' : '0';
+      });
+
+      document.getElementById('toggle-sleigh').addEventListener('change', (e) => {
+        document.getElementById('sleigh-layer').style.opacity = e.target.checked ? '1' : '0';
+      });
+
+      document.getElementById('burst-stars-btn').addEventListener('click', () => {
+        triggerSparkleBurst();
+        showToast('Estrelinhas disparadas!');
+      });
+
+      // Hero controls
+      document.getElementById('hero-prev').addEventListener('click', () => {
+        heroIndex = (heroIndex - 1 + HERO_BANNERS.length) % HERO_BANNERS.length;
+        renderHero();
+        lucide.createIcons();
+      });
+      document.getElementById('hero-next').addEventListener('click', () => {
+        heroIndex = (heroIndex + 1) % HERO_BANNERS.length;
+        renderHero();
+        lucide.createIcons();
+      });
+      const heroWrap = document.getElementById('hero-carousel');
+      heroWrap.addEventListener('mouseenter', () => clearInterval(heroTimer));
+      heroWrap.addEventListener('mouseleave', startHeroAuto);
+
+      // Demo qty buttons
+      let demoQty = 1;
+      const demoVal = document.getElementById('demo-qty-val');
+      document.getElementById('demo-qty-minus').addEventListener('click', () => {
+        demoQty = Math.max(1, demoQty - 1);
+        demoVal.textContent = demoQty;
+      });
+      document.getElementById('demo-qty-plus').addEventListener('click', () => {
+        demoQty += 1;
+        demoVal.textContent = demoQty;
+      });
+      document.getElementById('demo-add-load').addEventListener('click', () => {
+        showToast(`${demoQty}x item simulado adicionado!`);
+      });
+
+      // Glow border mouse tracking
+      document.querySelectorAll('.glow-border-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // Ver mais button
+      document.getElementById('ver-mais-btn').addEventListener('click', () => {
+        showToast('No e-commerce completo, abre a página da categoria!');
+      });
+
+      // Textarea char counter
+      document.getElementById('input-msg').addEventListener('input', (e) => {
+        document.getElementById('char-count').textContent = e.target.value.length;
+      });
+
+      // Coupon & checkout
+      document.getElementById('apply-coupon-btn').addEventListener('click', () => {
+        const val = document.getElementById('coupon-input').value.trim().toUpperCase();
+        if (val === 'NATAL15') {
+          couponApplied = true;
+          renderCart();
+          showToast('Cupom NATAL15 aplicado: 15% OFF!');
+          triggerSparkleBurst();
+        } else {
+          showToast('Use o cupom NATAL15 para testar.');
+        }
+      });
+      document.getElementById('checkout-btn').addEventListener('click', () => {
+        if (cart.length === 0) {
+          showToast('Adicione pelo menos 1 item antes.');
+          return;
+        }
+        triggerSparkleBurst();
+        showToast('Pedido simulado confirmado com sucesso!');
+      });
+
+      // Social buttons
+      document.querySelectorAll('.social-btn').forEach(btn => {
+        btn.addEventListener('click', () => showToast(`Link para ${btn.dataset.social} (configurável).`));
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.faq-item').classList.toggle('open');
+        });
+      });
+
+      // Newsletter
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletter-email').value.trim();
+        if (!email) return;
+        triggerSparkleBurst();
+        showToast(`Cupom NATAL15 enviado para ${email}!`);
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>
