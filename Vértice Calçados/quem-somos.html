@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quem Somos — VÉRTICE Calçados</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body data-page="quem-somos" class="overflow-x-hidden antialiased">
+  <!-- Promo Bar -->
+  <div class="bg-[#0f1115] text-stone-200 text-xs py-2.5 px-4 text-center tracking-wide">
+    FRETE GRÁTIS EM COMPRAS ACIMA DE <span class="font-bold text-white">R$ 450,00</span> · 36 MODELOS ENTRE MASCULINO, FEMININO E INFANTIL
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="/index.html" class="flex items-center gap-3 shrink-0 group">
+        <span class="w-11 h-11 rounded-2xl bg-[#0f1115] flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-105">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 5L10.6 19H13.4L21 5H17.4L12 15.1L6.6 5H3Z" fill="#ffffff"/>
+            <path d="M12 15.1L17.4 5H21L13.4 19H12V15.1Z" fill="#3b82f6"/>
+          </svg>
+        </span>
+        <div class="leading-none">
+          <span class="font-display font-bold tracking-[0.14em] text-xl text-[#0f1115] block">VÉRTICE</span>
+          <span class="text-[10px] font-semibold tracking-[0.26em] text-blue-600 uppercase block mt-0.5">Calçados</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-base font-semibold text-stone-700">
+        <a href="/index.html" class="hover:text-[#0f1115] transition relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[2.5px] after:bg-blue-600 hover:after:w-full after:transition-all after:duration-300">Início</a>
+        <a href="/produtos.html" class="hover:text-[#0f1115] transition relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[2.5px] after:bg-blue-600 hover:after:w-full after:transition-all after:duration-300">Produtos</a>
+        <a href="/ofertas.html" class="hover:text-[#0f1115] transition relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[2.5px] after:bg-blue-600 hover:after:w-full after:transition-all after:duration-300">Ofertas</a>
+        <a href="/quem-somos.html" class="text-blue-600 relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-[2.5px] after:bg-blue-600">Quem Somos</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="openCartBtn" type="button" class="btn-sweep relative inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-stone-300 bg-white text-[#0f1115] text-sm font-semibold cursor-pointer" style="--sweep-bg:#0f1115; --sweep-text:#ffffff;">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Sacola</span>
+          <span id="cartCountBadge" class="min-w-[22px] h-5 px-1.5 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Nav -->
+    <div class="md:hidden border-t border-stone-100 bg-white px-4 py-2 flex items-center justify-around text-xs font-semibold text-stone-700 overflow-x-auto no-scrollbar gap-3">
+      <a href="/index.html" class="">Início</a>
+      <a href="/produtos.html" class="">Produtos</a>
+      <a href="/ofertas.html" class="">Ofertas</a>
+      <a href="/quem-somos.html" class="text-blue-600">Quem Somos</a>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-16">
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="reveal lg:col-span-6 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">Quem Somos</span>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#0f1115] leading-tight">
+          Nascemos para calçar quem não para quieto.
+        </h1>
+        <p class="text-stone-600 leading-relaxed">
+          A <strong>VÉRTICE Calçados</strong> reúne performance esportiva, elegância social e conforto urbano em uma única vitrine. São 36 modelos entre linhas masculina, feminina e infantil para acompanhar cada fase e cada ritmo — da pista de corrida ao escritório, da pista de skate ao recreio.
+        </p>
+        <p class="text-stone-600 leading-relaxed">
+          Nosso compromisso é oferecer curadoria honesta, envio ágil para todo o Brasil e atendimento inteligente 24h por dia com o nosso consultor virtual <strong>Chinelo</strong>.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="/produtos.html" class="btn-sweep px-6 py-3 rounded-full bg-[#0f1115] text-white text-sm font-semibold" style="--sweep-bg:#1d4ed8; --sweep-text:#ffffff;">Explorar produtos</a>
+          <a href="/ofertas.html" class="btn-center px-6 py-3 rounded-full border border-stone-300 text-stone-800 text-sm font-semibold" style="--sweep-bg:#0f1115; --sweep-text:#ffffff;">Ver ofertas</a>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-6 grid grid-cols-2 gap-4">
+        <div class="feature-card p-6 rounded-2xl bg-white border border-stone-200 space-y-2 cursor-default">
+          <i data-lucide="truck" class="feature-icon w-7 h-7 text-blue-600"></i>
+          <p class="font-display text-2xl font-bold text-[#0f1115]">Todo o Brasil</p>
+          <p class="text-xs text-stone-500">Frete grátis acima de R$ 450,00 com rastreio rápido.</p>
+        </div>
+        <div class="feature-card p-6 rounded-2xl bg-white border border-stone-200 space-y-2 cursor-default">
+          <i data-lucide="refresh-cw" class="feature-icon w-7 h-7 text-blue-600"></i>
+          <p class="font-display text-2xl font-bold text-[#0f1115]">30 dias</p>
+          <p class="text-xs text-stone-500">Primeira troca sem burocracia se não servir.</p>
+        </div>
+        <div class="feature-card p-6 rounded-2xl bg-white border border-stone-200 space-y-2 cursor-default">
+          <i data-lucide="shield-check" class="feature-icon w-7 h-7 text-blue-600"></i>
+          <p class="font-display text-2xl font-bold text-[#0f1115]">Compra Segura</p>
+          <p class="text-xs text-stone-500">Garantia original e atendimento humanizado.</p>
+        </div>
+        <div class="feature-card p-6 rounded-2xl bg-white border border-stone-200 space-y-2 cursor-default">
+          <i data-lucide="layers" class="feature-icon w-7 h-7 text-blue-600"></i>
+          <p class="font-display text-2xl font-bold text-[#0f1115]">7 Segmentos</p>
+          <p class="text-xs text-stone-500">Corrida, Basquete, Skate, Casual, Social, Dia a dia e Infantil.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal rounded-3xl overflow-hidden bg-[#0f1115] grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <img src="/assets/welcome-sunset-run.jpg" alt="Pessoas correndo no parque ao entardecer" class="w-full h-full object-cover min-h-[280px]" />
+      </div>
+      <div class="lg:col-span-6 p-8 sm:p-12 text-white flex flex-col justify-center space-y-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Nossa Missão</span>
+        <h2 class="font-display text-3xl font-bold leading-tight">Conectar pessoas ao calçado certo para cada jornada.</h2>
+        <p class="text-sm text-stone-300 leading-relaxed">
+          Seja batendo seu recorde no parque ao entardecer, jogando basquete com amigos ou levando as crianças para a escola, escolhemos materiais duráveis e design atemporal.
+        </p>
+        <div class="grid grid-cols-3 gap-4 pt-3 border-t border-white/10">
+          <div><p class="font-display text-2xl font-bold text-blue-400">36</p><p class="text-xs text-stone-400">Modelos</p></div>
+          <div><p class="font-display text-2xl font-bold text-blue-400">7</p><p class="text-xs text-stone-400">Segmentos</p></div>
+          <div><p class="font-display text-2xl font-bold text-blue-400">24h</p><p class="text-xs text-stone-400">Chinelo IA</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0f1115] text-stone-300 pt-16 pb-10 mt-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M3 5L10.6 19H13.4L21 5H17.4L12 15.1L6.6 5H3Z" fill="#0f1115"/>
+                <path d="M12 15.1L17.4 5H21L13.4 19H12V15.1Z" fill="#1d4ed8"/>
+              </svg>
+            </span>
+            <div class="leading-none">
+              <span class="font-display font-bold tracking-[0.14em] text-lg text-white block">VÉRTICE</span>
+              <span class="text-[10px] font-semibold tracking-[0.26em] text-blue-400 uppercase block mt-0.5">Calçados</span>
+            </div>
+          </div>
+          <p class="text-sm text-stone-400 leading-relaxed max-w-xs">
+            Calçados masculinos, femininos e infantis com design autêntico e conforto feito para durar.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn social-instagram inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Instagram
+            </a>
+            <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="social-btn social-whatsapp inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              WhatsApp
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn social-facebook inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              Facebook
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white">Páginas</h4>
+          <ul class="space-y-2 text-sm text-stone-400">
+            <li><a href="/index.html" class="hover:text-white transition">Início</a></li>
+            <li><a href="/produtos.html" class="hover:text-white transition">Produtos</a></li>
+            <li><a href="/ofertas.html" class="hover:text-white transition">Ofertas</a></li>
+            <li><a href="/quem-somos.html" class="hover:text-white transition">Quem Somos</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white">Departamentos</h4>
+          <ul class="space-y-2 text-sm text-stone-400">
+            <li><a href="/produtos.html?publico=Masculino" class="hover:text-white transition">Masculino (12)</a></li>
+            <li><a href="/produtos.html?publico=Feminino" class="hover:text-white transition">Feminino (12)</a></li>
+            <li><a href="/produtos.html?publico=Infantil" class="hover:text-white transition">Infantil (12)</a></li>
+            <li><a href="/ofertas.html" class="hover:text-white transition">Melhores Ofertas</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white">Receba ofertas exclusivas</h4>
+          <p class="text-sm text-stone-400">Cadastre seu e-mail para saber primeiro dos lançamentos.</p>
+          <form id="newsletterForm" class="flex gap-2 pt-1">
+            <input id="newsletterInput" type="email" required placeholder="seu@email.com" class="flex-1 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 text-sm text-white placeholder:text-stone-400 outline-none focus:border-blue-400" />
+            <button type="submit" class="btn-sweep px-5 py-2.5 rounded-full bg-blue-600 text-white text-sm font-semibold cursor-pointer shrink-0" style="--sweep-bg:#ffffff; --sweep-text:#0f1115;">
+              Assinar
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <p>© 2027 VÉRTICE Calçados. Todos os direitos reservados.</p>
+        <div class="flex items-center gap-4">
+          <span>Pix</span><span>•</span><span>Cartão em até 6x</span><span>•</span><span>Boleto</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Mascot Button — Chinelo -->
+  <div class="fixed bottom-5 right-5 z-40 flex items-end gap-3">
+    <button id="mascotBubble" type="button" class="hidden sm:block mb-3 px-4 py-2.5 rounded-2xl rounded-br-sm bg-white border border-stone-200 shadow-lg text-left hover:shadow-xl transition cursor-pointer">
+      <p id="mascotBubbleTitle" class="text-xs font-bold text-[#0f1115] leading-tight">Oi! Eu sou o Chinelo 👋</p>
+      <p id="mascotBubbleSub" class="text-[11px] text-stone-500">Ajudo a escolher seu calçado</p>
+    </button>
+    <button id="floatingAiBtn" type="button" class="relative w-16 h-16 rounded-full cursor-pointer group focus:outline-none" aria-label="Abrir consultor virtual Chinelo">
+      <span class="mascot-ring absolute inset-0 rounded-full bg-blue-500/40 pointer-events-none"></span>
+      <span class="mascot-float relative block w-16 h-16">
+        <span class="block w-16 h-16 rounded-full overflow-hidden border-[3px] border-white shadow-2xl bg-[#0d3b9e]">
+          <img src="/assets/mascot-ia.jpg" alt="Chinelo, consultor virtual" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+        </span>
+        <span id="mascotOnlineDot" class="absolute top-0 right-0 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white shadow transition-all"></span>
+        <span id="mascotUnreadBadge" class="unread-badge hidden absolute -top-0.5 -right-0.5 min-w-[20px] h-5 px-1 rounded-full bg-red-600 border-2 border-white text-white text-[11px] font-extrabold flex items-center justify-center shadow-lg">1</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Backdrop -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-40 hidden"></div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden opacity-0 items-center justify-center p-4">
+    <div id="lightboxContent" class="relative bg-white rounded-3xl max-w-5xl lg:max-w-6xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
+      <button id="closeLightboxBtn" type="button" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center text-stone-800 cursor-pointer" aria-label="Fechar ampliação">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="md:col-span-7 bg-[#e6e7e9] flex items-center justify-center p-4 sm:p-6 min-h-[260px]">
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[580px] object-contain rounded-2xl" />
+      </div>
+      <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5">
+        <div class="space-y-3">
+          <div class="flex flex-wrap gap-2">
+            <span id="lightboxAud" class="px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold"></span>
+            <span id="lightboxCat" class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold"></span>
+            <span id="lightboxDisc" class="px-2.5 py-1 rounded-full bg-[#0f1115] text-white text-xs font-semibold"></span>
+          </div>
+          <h3 id="lightboxTitle" class="font-display text-2xl font-bold text-[#0f1115]"></h3>
+          <p id="lightboxColor" class="text-xs font-medium text-stone-500"></p>
+          <p id="lightboxDesc" class="text-sm text-stone-600 leading-relaxed"></p>
+          <div class="pt-2">
+            <div class="flex items-baseline gap-2.5">
+              <span id="lightboxPrice" class="text-2xl font-extrabold text-[#0f1115]"></span>
+              <span id="lightboxOrigPrice" class="text-sm text-stone-400 line-through"></span>
+            </div>
+            <p id="lightboxInst" class="text-xs text-stone-500 mt-0.5"></p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <label for="lightboxSize" class="text-xs font-medium text-stone-600">Tamanho:</label>
+            <select id="lightboxSize" class="px-3 py-2 rounded-xl border border-stone-300 bg-stone-50 text-sm font-semibold text-stone-900 outline-none"></select>
+          </div>
+          <button id="lightboxAddBtn" type="button" class="btn-sweep w-full py-3 rounded-full bg-[#0f1115] text-white font-semibold text-sm cursor-pointer" style="--sweep-bg:#1d4ed8; --sweep-text:#ffffff;">
+            Adicionar à sacola
+          </button>
+          <button id="lightboxAskBtn" type="button" class="btn-center w-full py-2.5 rounded-full border border-stone-300 bg-white text-stone-800 font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer" style="--sweep-bg:#1d4ed8; --sweep-text:#ffffff;">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            Perguntar ao Chinelo sobre este modelo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Drawer -->
+  <aside id="aiDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white z-50 shadow-2xl border-l border-stone-200 flex flex-col translate-x-full transition-transform duration-300">
+    <div class="px-5 py-4 bg-[#0f1115] text-white flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="/assets/mascot-ia.jpg" alt="Chinelo" class="w-11 h-11 rounded-full object-cover border-2 border-blue-400 shrink-0" />
+        <div class="min-w-0">
+          <h3 class="font-display font-bold text-sm leading-tight">Chinelo · Consultor VÉRTICE</h3>
+          <p class="text-[11px] text-emerald-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+            Online para ajudar
+          </p>
+        </div>
+      </div>
+      <button id="closeAiBtn" type="button" class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center text-white cursor-pointer" aria-label="Fechar assistente">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-[#f6f6f4]"></div>
+    <div class="px-4 py-2.5 bg-white border-t border-stone-100 flex gap-2 overflow-x-auto no-scrollbar">
+      <button type="button" data-prompt="Qual a melhor oferta hoje?" class="quick-prompt shrink-0 text-xs font-medium px-3 py-1.5 rounded-full bg-stone-100 hover:bg-blue-50 hover:text-blue-700 text-stone-700 transition cursor-pointer">Melhor oferta</button>
+      <button type="button" data-prompt="Me mande o link do Ruby Hoop High" class="quick-prompt shrink-0 text-xs font-medium px-3 py-1.5 rounded-full bg-stone-100 hover:bg-blue-50 hover:text-blue-700 text-stone-700 transition cursor-pointer">Link Ruby Hoop</button>
+      <button type="button" data-prompt="Me indique um calçado infantil com velcro" class="quick-prompt shrink-0 text-xs font-medium px-3 py-1.5 rounded-full bg-stone-100 hover:bg-blue-50 hover:text-blue-700 text-stone-700 transition cursor-pointer">Infantil</button>
+      <button type="button" data-prompt="Quanto fica o frete para 02124-000?" class="quick-prompt shrink-0 text-xs font-medium px-3 py-1.5 rounded-full bg-stone-100 hover:bg-blue-50 hover:text-blue-700 text-stone-700 transition cursor-pointer">Frete 02124-000</button>
+    </div>
+    <form id="chatForm" class="p-3 bg-white border-t border-stone-200 flex items-center gap-2">
+      <button id="chatMicBtn" type="button" class="mic-btn w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 border border-stone-200 text-stone-700 flex items-center justify-center shrink-0 transition cursor-pointer" aria-label="Falar pelo microfone" title="Falar pelo microfone">
+        <i data-lucide="mic" class="w-4 h-4"></i>
+      </button>
+      <input id="chatInput" type="text" placeholder="Pergunte ou clique no microfone..." class="flex-1 px-4 py-2.5 rounded-full bg-stone-100 focus:bg-white border border-transparent focus:border-blue-500 text-sm outline-none transition" autocomplete="off" />
+      <button id="chatSendBtn" type="submit" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 disabled:bg-stone-300 text-white flex items-center justify-center shrink-0 transition cursor-pointer" aria-label="Enviar mensagem">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </aside>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white z-50 shadow-2xl border-l border-stone-200 flex flex-col translate-x-full transition-transform duration-300">
+    <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+      <h3 class="font-display font-bold text-base text-[#0f1115]">Sua sacola</h3>
+      <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-600 cursor-pointer" aria-label="Fechar sacola">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div class="px-5 py-3 bg-[#f6f6f4] border-b border-stone-200">
+      <div class="flex items-center justify-between text-xs text-stone-600 mb-1.5">
+        <span id="freeShippingLabel">Faltam R$ 450,00 para frete grátis</span>
+        <span id="freeShippingPct" class="font-semibold text-stone-900">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
+        <div id="freeShippingBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+    <div class="p-5 border-t border-stone-200 bg-[#f6f6f4] space-y-4">
+      <form id="cartCepForm" class="flex gap-2">
+        <input id="cartCepInput" type="text" maxlength="9" placeholder="CEP (ex: 02124-000)" class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm outline-none focus:border-[#0f1115]" />
+        <button type="submit" class="btn-sweep px-4 py-2 rounded-xl bg-[#0f1115] text-white text-sm font-semibold cursor-pointer" style="--sweep-bg:#1d4ed8; --sweep-text:#ffffff;">Calcular</button>
+      </form>
+      <div id="cartShippingResult" class="text-xs text-stone-600 hidden"></div>
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-stone-600"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+        <div class="flex justify-between text-stone-600"><span>Frete</span><span id="cartShippingValue">—</span></div>
+        <div class="flex justify-between font-bold text-base text-[#0f1115] pt-2 border-t border-stone-200"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+      </div>
+      <a id="goCheckoutBtn" href="/checkout.html" class="btn-center w-full py-3 rounded-full bg-[#0f1115] text-white font-semibold text-sm flex items-center justify-center gap-2" style="--sweep-bg:#1d4ed8; --sweep-text:#ffffff;">
+        Ir para Checkout e Frete
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full bg-[#0f1115] text-white text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
