@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fruta da Terra — Melancias no Atacado para Feirantes</title>
+  <meta name="description" content="Fornecedor de melancias graúdas no atacado para feirantes. Compra rápida por lote ou caixa, retirada no galpão ou entrega na região.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Modal / Pop-up de Boas-vindas com Animação de Corte (Estilo Realista) -->
+  <div class="intro-modal" id="intro-modal" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-backdrop" id="intro-backdrop"></div>
+    <div class="intro-card" id="intro-card">
+      <div class="intro-timer-bar" aria-hidden="true">
+        <span class="intro-timer-fill" id="intro-timer-fill"></span>
+      </div>
+
+      <div class="intro-top-actions">
+        <button type="button" class="intro-icon-btn" id="intro-sound-btn" aria-label="Ativar ou silenciar som do corte" title="Ativar ou silenciar som">
+          <svg id="intro-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="intro-sound-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button type="button" class="intro-icon-btn" id="intro-close-x" aria-label="Fechar apresentação" title="Fechar (Esc)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="intro-stage" id="intro-stage" aria-hidden="true">
+        <div class="intro-stage-glow"></div>
+        <div class="intro-flash" id="intro-flash"></div>
+        <div class="intro-melon-wrap" id="intro-melon-wrap">
+          <img src="assets/melon-half-left.png" alt="" class="intro-melon intro-half-left" id="intro-half-left">
+          <img src="assets/melon-half-right.png" alt="" class="intro-melon intro-half-right" id="intro-half-right">
+          <img src="assets/melon-whole.png" alt="" class="intro-melon intro-whole" id="intro-whole">
+        </div>
+        <!-- Rastro luminoso do facão -->
+        <svg class="intro-slash-svg" viewBox="0 0 560 320" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="slashGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+              <stop offset="35%" stop-color="rgba(242,201,76,0.72)" />
+              <stop offset="72%" stop-color="rgba(255,255,255,0.98)" />
+              <stop offset="100%" stop-color="rgba(214,61,65,0.95)" />
+            </linearGradient>
+          </defs>
+          <path class="intro-slash-trail" id="intro-slash-trail" d="M 280 6 Q 292 160 280 314" fill="none" stroke="url(#slashGrad)" stroke-width="14" stroke-linecap="round"/>
+          <path class="intro-slash-core" id="intro-slash-core" d="M 280 6 Q 292 160 280 314" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <img src="assets/machete.png" alt="" class="intro-blade" id="intro-blade">
+        <div class="intro-particles" id="intro-particles"></div>
+      </div>
+
+      <div class="intro-content" id="intro-content">
+        <div class="intro-eyebrow">Bem-vindo ao atacado</div>
+        <h2 class="intro-title serif" id="intro-title">Fruta da Terra</h2>
+        <p class="intro-desc">Fornecedor direto de melancias graúdas, selecionadas no pé e padronizadas por peso para garantir giro rápido e margem na sua feira.</p>
+        <div class="intro-pills">
+          <span>Triagem de calibre</span>
+          <span>Retirada às 4h30</span>
+          <span>3% off no Pix</span>
+        </div>
+        <div class="intro-actions">
+          <button type="button" class="btn btn-primary intro-enter-btn" id="intro-enter-btn">
+            Entrar no site
+          </button>
+          <button type="button" class="btn intro-replay-btn" id="intro-replay-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            Repetir corte
+          </button>
+        </div>
+        <div class="intro-countdown" id="intro-countdown">Fecha automaticamente em <strong id="intro-sec">7</strong>s</div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Fruta da Terra Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 15.5C4 19.6 7.6 22 12 22C16.4 22 20 19.6 20 15.5H4Z" fill="#FAF8F3"/>
+            <path d="M5.5 15.5C5.5 18.6 8.4 20.5 12 20.5C15.6 20.5 18.5 18.6 18.5 15.5H5.5Z" fill="#D63D41"/>
+            <circle cx="10" cy="17.6" r="0.9" fill="#1E2420"/>
+            <circle cx="14" cy="17.6" r="0.9" fill="#1E2420"/>
+            <circle cx="12" cy="18.9" r="0.9" fill="#1E2420"/>
+            <path d="M12 3C8.5 7 6.5 10.5 6.5 13H17.5C17.5 10.5 15.5 7 12 3Z" fill="#F2C94C"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Fruta da Terra</span>
+          <span class="brand-sub">Atacado para Feirantes</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Navegação principal">
+        <a href="#qualidade">Qualidade</a>
+        <a href="#quem-somos">Quem somos</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-funciona">Como pedir</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-btn" id="open-bag-btn" aria-label="Abrir sacolinha e checkout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Sacolinha</span>
+          <span class="bag-badge" id="header-bag-count">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Carrossel 4 Banners em HD -->
+    <section class="hero-section" id="inicio">
+      <div class="container">
+        <div class="hero-carousel" id="hero-carousel" aria-roledescription="carousel" aria-label="Destaques da safra"></div>
+      </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="section" id="diferenciais" style="padding:36px 0 44px;">
+      <div class="container">
+        <div class="benefits-grid">
+          <div class="benefit-card reveal reveal-delay-1">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <h3>Triagem de calibre</h3>
+            <p>Melancias padronizadas por faixa de peso para você precificar sem surpresa na banca.</p>
+          </div>
+          <div class="benefit-card reveal reveal-delay-2">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h3>Retirada na madrugada</h3>
+            <p>Carregamento rápido no galpão a partir das 4h30 ou entrega agendada na feira.</p>
+          </div>
+          <div class="benefit-card reveal reveal-delay-3">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            </div>
+            <h3>Frete grátis acima de R$ 1.200</h3>
+            <p>Economia direta nas cargas fechadas para feiras e sacolões da região.</p>
+          </div>
+          <div class="benefit-card reveal reveal-delay-4">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <h3>3% de desconto no Pix</h3>
+            <p>Pagamento simples na sacolinha ou acerto direto na retirada e na entrega.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qualidade Real no Corte -->
+    <section class="section" id="qualidade" style="padding-top:16px;">
+      <div class="container">
+        <div class="reveal" style="text-align:center; max-width:660px; margin:0 auto;">
+          <div class="eyebrow">Padrão real de fruta</div>
+          <h2 class="section-title">Da casca firme até a polpa vermelha</h2>
+          <p class="section-sub" style="margin:8px auto 0;">Da seleção no campo ao corte na banca: frutas de casca firme, polpa vermelha viva e doçura padronizada em cada lote.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="reopen-intro-btn" style="margin-top:12px;">Rever abertura com corte</button>
+        </div>
+
+        <div class="cut-showcase">
+          <article class="cut-card reveal reveal-delay-1">
+            <div class="cut-card-img">
+              <img src="assets/melon-whole.png" alt="Melancia listrada inteira">
+            </div>
+            <span class="badge badge-brand">01 · Inteira</span>
+            <h3>Casca firme e graúda</h3>
+            <p>Listra bem marcada e resistência ideal para transporte e empilhamento na madrugada.</p>
+          </article>
+
+          <article class="cut-card reveal reveal-delay-2">
+            <div class="cut-card-img">
+              <img src="assets/melon-2.png" alt="Melancia cortada em um terço mostrando a polpa vermelha">
+            </div>
+            <span class="badge badge-highlight">02 · Corte 1/3</span>
+            <h3>No ponto exato</h3>
+            <p>Lotes avaliados por amostragem para manter doçura e textura uniformes em toda a caixa.</p>
+          </article>
+
+          <article class="cut-card reveal reveal-delay-3">
+            <div class="cut-card-img">
+              <img src="assets/melon-inside.png" alt="Melancia aberta ao meio revelando duas metades vermelhas e suculentas">
+            </div>
+            <span class="badge badge-accent">03 · Aberta</span>
+            <h3>Polpa viva na banca</h3>
+            <p>Vermelho intenso e suculência que chamam o freguês de longe e aceleram o giro.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Números de Impacto (+1.000 clientes) -->
+    <section class="stats-band" id="stats-section">
+      <div class="container">
+        <div class="reveal" style="text-align:center; max-width:680px; margin:0 auto;">
+          <div class="eyebrow is-light">Confiança no atacado</div>
+          <h2 class="section-title" style="color:#FAF8F3;">Estrutura feita para quem não pode ficar sem fruta</h2>
+          <p class="section-sub" style="color:rgba(250,248,243,0.82); margin:8px auto 0;">Números ilustrativos de exemplo prontos para você substituir pelos dados reais do seu cliente.</p>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+      </div>
+    </section>
+
+    <!-- Quem Somos -->
+    <section class="section" id="quem-somos">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <div class="about-img-wrap">
+              <img src="assets/hero-2.jpg" alt="Colheita selecionada de melancias no campo">
+            </div>
+            <div class="about-float-card">
+              <span class="about-float-badge">+1k</span>
+              <div>
+                <strong style="display:block; font-size:14px; color:var(--brand);">Clientes ativos</strong>
+                <span style="font-size:12px; color:var(--ink-muted);">Feiras, sacolões e hortifrútis</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-1">
+            <div class="eyebrow">Quem somos</div>
+            <h2 class="section-title">Da lavoura direto para a sua banca, sem complicação</h2>
+            <p class="section-sub" style="max-width:none; margin-top:12px;">
+              A <strong>Fruta da Terra</strong> nasceu focada em um único compromisso: entregar melancias graúdas, doces e bem triadas para quem vive do giro diário da feira. Compramos direto de produtores selecionados e organizamos cada lote por faixa de peso para você economizar tempo na carga e ganhar margem na venda.
+            </p>
+            <ul class="about-list">
+              <li>
+                <span class="about-check" aria-hidden="true">✓</span>
+                <span><strong>Padrão de tamanho real:</strong> você sabe a faixa de quilos antes de fechar o pedido.</span>
+              </li>
+              <li>
+                <span class="about-check" aria-hidden="true">✓</span>
+                <span><strong>Reposição constante:</strong> lotes frescos entrando toda semana para não faltar mercadoria.</span>
+              </li>
+              <li>
+                <span class="about-check" aria-hidden="true">✓</span>
+                <span><strong>Atendimento de parceiro:</strong> pedido ágil pela sacolinha e retirada rápida a partir das 4h30.</span>
+              </li>
+            </ul>
+            <a href="#catalogo" class="btn btn-brand btn-lg">
+              <span>Conhecer os lotes de hoje</span>
+              <svg class="arrow-shift" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo Atacado -->
+    <section class="section" id="catalogo" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Catálogo atacado · Valores ilustrativos</div>
+            <h2 class="section-title">Lotes disponíveis hoje</h2>
+            <p class="section-sub">Selecione a quantidade e adicione direto na sacolinha — o checkout abre por lá quando você quiser fechar.</p>
+          </div>
+        </div>
+
+        <div class="toolbar reveal reveal-delay-1">
+          <div class="filter-row" id="catalog-filters">
+            <button type="button" class="chip is-active" data-cat="todos">Todos</button>
+            <button type="button" class="chip" data-cat="grauda">Graúda (14–16 kg)</button>
+            <button type="button" class="chip" data-cat="media">Média (10–13 kg)</button>
+            <button type="button" class="chip" data-cat="baby">Baby / Sem semente</button>
+            <button type="button" class="chip" data-cat="lote">Lote Fechado</button>
+          </div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="catalog-search" placeholder="Buscar por calibre ou lote...">
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="catalog-more-wrap" id="catalog-more-wrap">
+          <button type="button" class="btn btn-soft catalog-more-btn" id="toggle-more-btn" aria-expanded="false">
+            <span id="toggle-more-label">Mostrar mais</span>
+            <svg class="toggle-more-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como Pedir — 3 Passos Estilizados e Animados -->
+    <section class="steps-band" id="como-funciona">
+      <div class="container">
+        <div class="reveal" style="text-align:center; max-width:640px; margin:0 auto;">
+          <div class="eyebrow is-light">Simples, rápido e sem fila</div>
+          <h2 class="section-title" style="color:#FAF8F3;">Como pedir para a sua feira em 3 passos</h2>
+          <p class="section-sub" style="color:rgba(250,248,243,0.82); margin:8px auto 0;">Pensado para você montar a carga em menos de dois minutos direto do celular.</p>
+        </div>
+
+        <div class="steps-track">
+          <article class="step-card reveal reveal-delay-1">
+            <div class="step-top">
+              <div class="step-icon-circle" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              </div>
+              <span class="step-pill">01</span>
+            </div>
+            <h3>Escolha o padrão da carga</h3>
+            <p>Filtre por melancias graúdas, médias, baby sem semente ou lotes fechados de 20 a 50 unidades.</p>
+            <div class="step-tag-list">
+              <span class="step-mini-tag">Por caixa</span>
+              <span class="step-mini-tag">Lote fechado</span>
+            </div>
+          </article>
+
+          <article class="step-card reveal reveal-delay-2">
+            <div class="step-top">
+              <div class="step-icon-circle" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              </div>
+              <span class="step-pill">02</span>
+            </div>
+            <h3>Confira o peso na sacolinha</h3>
+            <p>A sacolinha lateral soma o subtotal, o peso estimado em quilos e avisa quanto falta para frete grátis.</p>
+            <div class="step-tag-list">
+              <span class="step-mini-tag">Peso automático</span>
+              <span class="step-mini-tag">Frete grátis</span>
+            </div>
+          </article>
+
+          <article class="step-card reveal reveal-delay-3">
+            <div class="step-top">
+              <div class="step-icon-circle" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <span class="step-pill">03</span>
+            </div>
+            <h3>Feche direto no botão</h3>
+            <p>Abra a aba Checkout na própria sacolinha, escolha retirada ou entrega e aproveite 3% off no Pix.</p>
+            <div class="step-tag-list">
+              <span class="step-mini-tag">3% off no Pix</span>
+              <span class="step-mini-tag">Sem fila</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos de Feirantes -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Quem compra toda semana</div>
+            <h2 class="section-title">Parceria aprovada nas bancas</h2>
+            <p class="section-sub">Depoimentos ilustrativos para compor o visual de prova social do site.</p>
+          </div>
+        </div>
+        <div class="testimonials-grid" id="testimonials-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="serif" style="font-size:24px; font-weight:700; color:#FAF8F3; margin-bottom:8px;">Fruta da Terra</div>
+          <p>Fornecimento direto de melancias graúdas e selecionadas para feirantes, sacolões e hortifrútis.</p>
+          <div class="social-links" aria-label="Redes sociais">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-neon is-instagram" aria-label="Instagram da Fruta da Terra" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://wa.me/5511999990000" target="_blank" rel="noopener noreferrer" class="social-neon is-whatsapp" aria-label="WhatsApp da Fruta da Terra" title="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#qualidade">Qualidade no corte</a></li>
+            <li><a href="#quem-somos">Quem somos</a></li>
+            <li><a href="#catalogo">Catálogo de lotes</a></li>
+            <li><a href="#como-funciona">Como pedir</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Atendimento</h4>
+          <ul>
+            <li>Seg. a Sáb. · 4h30 às 17h</li>
+            <li>Retirada rápida no galpão</li>
+            <li>Entregas programadas na região</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Fruta da Terra — Protótipo E-commerce Atacado</span>
+        <span>Paleta oficial · Inter + Fraunces</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sacolinha Lateral com Checkout embutido -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="bag-drawer" aria-label="Sacolinha e checkout" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="drawer-title">Seu pedido</h2>
+      <button type="button" class="btn btn-ghost btn-sm" id="close-bag-btn" aria-label="Fechar sacolinha">Fechar</button>
+    </div>
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab is-active" data-dtab="sacolinha">Sacolinha</button>
+      <button type="button" class="drawer-tab" data-dtab="checkout">Checkout</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot" id="drawer-foot"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
