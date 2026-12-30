@@ -103,11 +103,10 @@ Experimentos e projetos de desenvolvimento de jogos explorando mecânicas, inter
 
 Se quiser trocar ideias sobre interfaces, desenvolvimento, jogos ou tecnologia, chama para uma party:
 
-[[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white]](https://github.com/jeffersonventricci)
-[[https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white]](https://www.linkedin.com/in/jefferson-magno-ventricci/)
-[[https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=white]](https://www.behance.net/jeffersventric)
-[[https://img.shields.io/badge/Itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white]](https://jeff-snes.itch.io/)
-
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jeffersonventricci)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jefferson-magno-ventricci/)
+[![Behance](https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=white)](https://www.behance.net/jeffersventric)
+[![Itch.io](https://img.shields.io/badge/Itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white)](https://jeff-snes.itch.io/)
 ---
 
 *`PRESS START` · Feito com dedicação, curiosidade e vontade de evoluir. ✦*
