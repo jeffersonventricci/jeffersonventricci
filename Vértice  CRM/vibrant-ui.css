@@ -1,0 +1,116 @@
+
+/* Vértice 0.5.17 — visual vibrante para indicadores, atividades e oportunidades */
+.opp-summary-card{
+ display:flex;align-items:center;gap:14px;min-height:112px;padding:18px 19px;
+ border:1px solid #DCE6F0;border-radius:15px;background:linear-gradient(135deg,#FFFFFF 0%,#F6FAFF 100%);
+ box-shadow:0 5px 16px rgba(36,74,112,.08);position:relative;overflow:hidden;
+}
+.opp-summary-card:after{content:"";position:absolute;width:92px;height:92px;border-radius:50%;right:-28px;top:-35px;background:var(--kpi-soft,rgba(70,136,189,.12))}
+.opp-summary-card .kpi-icon{width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;font-size:27px;font-weight:800;color:var(--kpi-color,#287FC2);background:var(--kpi-soft,#E4F2FF);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.opp-summary-card .kpi-copy{min-width:0;position:relative;z-index:1}
+.opp-summary-card .kpi-copy>span{display:block;color:#536B84;font-size:12px;font-weight:700;letter-spacing:.01em}
+.opp-summary-card .kpi-copy strong{display:block;color:#183A61;font:700 25px Poppins,Roboto,sans-serif;line-height:1.25;margin:5px 0 3px}
+.opp-summary-card .kpi-copy small{display:block;color:#71869C;font-size:10px}
+.kpi-revenue{--kpi-color:#0879D1;--kpi-soft:#DCEEFF;border-top:3px solid #168CE2}
+.kpi-active{--kpi-color:#087F9D;--kpi-soft:#D9F6FC;border-top:3px solid #11B5D2}
+.kpi-won{--kpi-color:#078653;--kpi-soft:#D8F8E8;border-top:3px solid #12B978}
+.kpi-ticket{--kpi-color:#6846C6;--kpi-soft:#EAE2FF;border-top:3px solid #8965E8}
+.kpi-pending{--kpi-color:#B66A00;--kpi-soft:#FFF0D3;border-top:3px solid #F2A623}
+.kpi-today{--kpi-color:#C04C79;--kpi-soft:#FFE1ED;border-top:3px solid #E76A9B}
+.opportunity-kpis,.activity-summary{gap:13px}
+.opp-card{border:1px solid #DCE6F0;border-radius:13px;padding:14px;background:linear-gradient(155deg,#FFFFFF 0%,#F8FBFF 100%);box-shadow:0 4px 12px rgba(30,66,103,.07);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.opp-card:hover{transform:translateY(-2px);border-color:#78B9E9;box-shadow:0 9px 22px rgba(28,100,160,.15)}
+.opp-card h3{font-size:13px;line-height:1.45;color:#183A61;margin:12px 0 5px}
+.opp-company{font-size:11px;color:#607B98}
+.opp-value{font-size:19px;color:#0879C9;margin:13px 0;font-weight:800}
+.opp-card-meta{font-size:11px;color:#60758D;border-top-color:#E5EDF5}
+.priority{font-size:10px;padding:6px 10px;border-radius:8px;font-weight:800;letter-spacing:.015em}
+.priority-alta{background:#FFE0E4;color:#B91F3A;border:1px solid #FFB8C2}
+.priority-média{background:#FFF0C9;color:#9A5B00;border:1px solid #FFD875}
+.priority-baixa{background:#D9F8E8;color:#087343;border:1px solid #9DE7BE}
+.opp-source{font-size:10px;background:#E8F2FC;color:#286A9E;font-weight:700;padding:5px 9px}
+.owner-avatar.creator-avatar{width:34px;height:34px;flex:0 0 34px;border:2px solid #fff;box-shadow:0 2px 7px rgba(18,49,80,.18);font-size:10px;overflow:hidden}
+.creator-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.activity-table td{font-size:12px}
+.activity-table td strong{font-size:13px;font-weight:700}
+.activity-status{font-size:10px;padding:6px 10px;border-radius:8px;font-weight:800;border:1px solid transparent}
+.activity-status.scheduled{background:#DCEEFF;color:#075FA8;border-color:#B7DCFA}
+.activity-status.pending{background:#FFF0C9;color:#925600;border-color:#FFD875}
+.activity-status.done{background:#D9F8E8;color:#087343;border-color:#9DE7BE}
+.activity-status.cancelled{background:#FFE0E4;color:#B91F3A;border-color:#FFB8C2}
+.activity-type-badge{display:inline-flex;align-items:center;padding:6px 10px;border-radius:8px;background:#EAE2FF;color:#6040B5;font-size:10px;font-weight:800}
+:root[data-theme="dark"] .opp-summary-card{
+ background:linear-gradient(145deg,#202F44 0%,#1A293D 100%);border-color:#344B65;box-shadow:0 6px 18px rgba(0,0,0,.2)
+}
+:root[data-theme="dark"] .opp-summary-card .kpi-copy>span{color:#D5E4F4}
+:root[data-theme="dark"] .opp-summary-card .kpi-copy strong{color:#FFFFFF}
+:root[data-theme="dark"] .opp-summary-card .kpi-copy small{color:#AFC2D8}
+:root[data-theme="dark"] .opp-summary-card .kpi-icon{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+:root[data-theme="dark"] .kpi-revenue{--kpi-color:#75C3FF;--kpi-soft:#17466A;border-top-color:#2999EF}
+:root[data-theme="dark"] .kpi-active{--kpi-color:#69E1F3;--kpi-soft:#124B5B;border-top-color:#20C3DC}
+:root[data-theme="dark"] .kpi-won{--kpi-color:#72F0B1;--kpi-soft:#14523B;border-top-color:#22D28A}
+:root[data-theme="dark"] .kpi-ticket{--kpi-color:#C2A7FF;--kpi-soft:#3A2D65;border-top-color:#9A75F2}
+:root[data-theme="dark"] .kpi-pending{--kpi-color:#FFD27B;--kpi-soft:#5A421B;border-top-color:#F5B83D}
+:root[data-theme="dark"] .kpi-today{--kpi-color:#FF9FC4;--kpi-soft:#5A2941;border-top-color:#F071A4}
+:root[data-theme="dark"] .opp-card{background:linear-gradient(155deg,#24354A 0%,#1C2B3E 100%);border-color:#3A526D;box-shadow:0 4px 13px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .opp-card:hover{border-color:#62B8F0;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+:root[data-theme="dark"] .opp-card h3{color:#F4F8FD;font-size:13px}
+:root[data-theme="dark"] .opp-company{color:#B6C8DA}
+:root[data-theme="dark"] .opp-value{color:#72C5FF;font-size:19px}
+:root[data-theme="dark"] .opp-card-meta{color:#C0D0E0;border-top-color:#3B5068}
+:root[data-theme="dark"] .priority-alta{background:#642B3A;color:#FFB3BF;border-color:#A94B60}
+:root[data-theme="dark"] .priority-média{background:#5A431D;color:#FFD783;border-color:#98702B}
+:root[data-theme="dark"] .priority-baixa{background:#174B39;color:#8EF0BB;border-color:#27845F}
+:root[data-theme="dark"] .opp-source{background:#244A69;color:#BDE2FF}
+:root[data-theme="dark"] .owner-avatar.creator-avatar{border-color:#263A51}
+:root[data-theme="dark"] .activity-status.scheduled{background:#17466A;color:#A9DBFF;border-color:#2D78AE}
+:root[data-theme="dark"] .activity-status.pending{background:#5A421B;color:#FFD783;border-color:#98702B}
+:root[data-theme="dark"] .activity-status.done{background:#174B39;color:#8EF0BB;border-color:#27845F}
+:root[data-theme="dark"] .activity-status.cancelled{background:#642B3A;color:#FFB3BF;border-color:#A94B60}
+:root[data-theme="dark"] .activity-type-badge{background:#3A2D65;color:#D2C1FF}
+@media(max-width:760px){.opp-summary-card{min-height:94px;padding:13px;gap:10px}.opp-summary-card .kpi-icon{width:42px;height:42px;flex-basis:42px;font-size:22px}.opp-summary-card .kpi-copy strong{font-size:21px}}
+
+
+/* Vértice 0.5.20 — acabamento visual da carteira de clientes */
+.client-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 20px}
+.client-kpi{min-height:118px;transition:transform .18s ease,box-shadow .18s ease}
+.client-kpi:hover{transform:translateY(-3px);box-shadow:0 11px 24px rgba(36,74,112,.15)}
+.client-kpi .kpi-icon svg{width:27px;height:27px;display:block}
+.client-kpi .kpi-copy>span{font-size:12px;font-weight:800}
+.client-kpi .kpi-copy strong{font-size:26px;letter-spacing:-.035em}
+.client-kpi.kpi-ticket .kpi-copy strong{font-size:22px;white-space:nowrap}
+.client-panel{border-radius:16px;overflow:hidden}
+.client-toolbar{padding:2px 2px 16px}
+.client-toolbar h2{font-size:16px!important;font-weight:700!important}
+.client-toolbar p{font-size:12px!important}
+.client-table{min-width:900px}
+.client-table th{font-size:10px!important;font-weight:800;letter-spacing:.07em;padding:15px 12px!important}
+.client-table td{font-size:12px!important;padding:15px 12px!important;vertical-align:middle}
+.client-identity{display:flex;align-items:center;gap:11px;min-width:190px}
+.client-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#55A9E8,#286FB7);color:#fff;font:700 12px Poppins,Roboto,sans-serif;box-shadow:0 4px 10px rgba(40,111,183,.22)}
+.client-name{font-size:13px!important;font-weight:800!important;color:#244D7C!important}
+.client-sub{font-size:10px!important;margin-top:5px!important}
+.client-count{min-width:30px!important;height:30px!important;border-radius:10px!important;background:#DDF1FF!important;color:#086EB5!important;font-size:12px!important;font-weight:900!important}
+.client-value{min-width:150px}
+.client-value strong{display:block;color:#0879C9;font:800 15px Poppins,Roboto,sans-serif;letter-spacing:-.02em}
+.client-value-caption{display:block;margin-top:4px;color:#8294A8;font-size:9px}
+.client-action{padding:7px 11px!important;border:1px solid #CFE3F5!important;border-radius:9px;background:#F1F8FE!important;color:#176FAE!important;font-size:11px!important}
+.client-action:hover{background:#DCEEFF!important;border-color:#8FC6EF!important}
+:root[data-theme="dark"] .client-panel{background:#1B293B;border-color:#344B65}
+:root[data-theme="dark"] .client-toolbar h2{color:#F3F8FF!important}
+:root[data-theme="dark"] .client-toolbar p{color:#B9CADD!important}
+:root[data-theme="dark"] .client-table th{background:#24364B!important;color:#D8E8F8!important;border-color:#3B536D!important}
+:root[data-theme="dark"] .client-table td{color:#E2ECF7!important;border-color:#344B65!important}
+:root[data-theme="dark"] .client-table tr:hover td{background:#24384F!important}
+:root[data-theme="dark"] .client-name{color:#F2F8FF!important}
+:root[data-theme="dark"] .client-sub{color:#B7C9DC!important}
+:root[data-theme="dark"] .client-count{background:#17466A!important;color:#A9DBFF!important;box-shadow:inset 0 0 0 1px #2D78AE}
+:root[data-theme="dark"] .client-value strong{color:#75C8FF!important;font-size:16px}
+:root[data-theme="dark"] .client-value-caption{color:#AFC3D8!important}
+:root[data-theme="dark"] .client-action{background:#17466A!important;color:#BDE5FF!important;border-color:#2D78AE!important}
+:root[data-theme="dark"] .client-action:hover{background:#205A85!important}
+:root[data-theme="dark"] .client-avatar{background:linear-gradient(145deg,#238CCB,#2255A2);box-shadow:0 4px 13px rgba(0,0,0,.28)}
+:root[data-theme="dark"] .client-kpi .kpi-copy>span{color:#E1EEFB!important}
+:root[data-theme="dark"] .client-kpi .kpi-copy small{color:#B6C9DE!important}
+@media(max-width:1050px){.client-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.client-metrics{grid-template-columns:1fr}.client-kpi{min-height:94px}.client-kpi .kpi-copy strong{font-size:23px}}

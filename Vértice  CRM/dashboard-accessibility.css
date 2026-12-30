@@ -1,0 +1,59 @@
+/* Vértice 0.5.19 — legibilidade do Dashboard e identidade dos indicadores */
+.metric-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;flex:0 0 44px}
+.metric-icon svg,.dashboard-heading-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.metric-icon-revenue{background:#DCEEFF;color:#0879D1}
+.metric-icon-opportunities{background:#D9F6FC;color:#07839C}
+.metric-icon-clients{background:#DDF7EA;color:#078653}
+.metric-icon-conversion{background:#EAE2FF;color:#6846C6}
+.dashboard-heading-icon{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:7px;border-radius:9px;background:#E5F2FF;color:#167BC0;vertical-align:middle}
+.dashboard-heading-icon svg{width:17px;height:17px}
+.dashboard-heading-icon.trophy-heading{background:#FFF0D3;color:#B97800}
+.dashboard-performance .panel-heading h2,.dashboard-distribution .panel-heading h2,
+.dashboard-bottom-grid .panel-heading h2{display:flex;align-items:center;font-size:15px}
+.distribution-legend>div{font-size:12px;font-weight:600}
+.distribution-legend>div span{color:#294966}
+.distribution-legend>div b{font-size:13px;color:#173B68}
+.dashboard-task{gap:13px;padding:12px 0}
+.dashboard-task .activity-date{width:43px;min-width:43px;height:47px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dashboard-task .activity-date b{font-size:18px;line-height:1.1}
+.dashboard-task .activity-date small{font-size:9px;font-weight:800}
+.dashboard-task .activity-info strong{font-size:13px;font-weight:700}
+.dashboard-task .activity-info small{display:block;font-size:11px;margin-top:4px}
+.dashboard-task .status-pill{font-size:10px;font-weight:800;padding:6px 9px;border-radius:8px}
+:root[data-theme="dark"] .metric-icon-revenue{background:#17466A;color:#75C3FF}
+:root[data-theme="dark"] .metric-icon-opportunities{background:#124B5B;color:#69E1F3}
+:root[data-theme="dark"] .metric-icon-clients{background:#14523B;color:#72F0B1}
+:root[data-theme="dark"] .metric-icon-conversion{background:#3A2D65;color:#C2A7FF}
+:root[data-theme="dark"] .dashboard-heading-icon{background:#17466A;color:#8BCBFF}
+:root[data-theme="dark"] .dashboard-heading-icon.trophy-heading{background:#5A421B;color:#FFD27B}
+:root[data-theme="dark"] .distribution-legend>div,
+:root[data-theme="dark"] .distribution-legend>div span,
+:root[data-theme="dark"] .distribution-legend>div b{color:#F4F7FB}
+:root[data-theme="dark"] .dashboard-task .activity-info strong{color:#FFFFFF;font-size:13px}
+:root[data-theme="dark"] .dashboard-task .activity-info small{color:#D0DAE7;font-size:11px}
+:root[data-theme="dark"] .dashboard-task .activity-date{background:#263D58;color:#EAF4FF}
+:root[data-theme="dark"] .dashboard-task .status-pill{background:#17466A;color:#B9E1FF;border:1px solid #2D78AE}
+:root[data-theme="dark"] .dashboard-task{border-color:#3A4B61}
+:root[data-theme="dark"] .dashboard-bottom-grid .panel-heading h2{color:#F4F7FB}
+:root[data-theme="dark"] .dashboard-heading-icon.trophy-heading{color:#FFD27B}
+@media(max-width:760px){
+ .dashboard-task .activity-info strong{font-size:12px}
+ .dashboard-task .activity-info small{font-size:10px}
+ .dashboard-task .activity-date{width:39px;min-width:39px}
+}
+
+/* 0.5.21 — família de ícones unificada em Dashboard e Leads */
+.metric-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lead-metrics .metric-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:0 0 48px}
+.lead-metrics .metric-icon-leads{background:#DCEEFF;color:#0879D1}
+.lead-metrics .metric-icon-qualified{background:#FFF0C9;color:#B97800}
+.lead-metrics .metric-icon-converted{background:#D9F6E7;color:#078653}
+.lead-metrics .metric-icon-conversion{background:#EAE2FF;color:#6846C6}
+.lead-heading-icon{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:9px;border-radius:9px;background:#E5F2FF;color:#167BC0;vertical-align:middle}
+.lead-heading-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lead-kanban-panel .panel-heading h2,.lead-latest-panel .panel-heading h2{display:flex;align-items:center}
+:root[data-theme="dark"] .lead-metrics .metric-icon-leads{background:#17466A;color:#75C3FF}
+:root[data-theme="dark"] .lead-metrics .metric-icon-qualified{background:#594318;color:#FFD477}
+:root[data-theme="dark"] .lead-metrics .metric-icon-converted{background:#14523B;color:#72F0B1}
+:root[data-theme="dark"] .lead-metrics .metric-icon-conversion{background:#3A2D65;color:#C2A7FF}
+:root[data-theme="dark"] .lead-heading-icon{background:#17466A;color:#8BCBFF}

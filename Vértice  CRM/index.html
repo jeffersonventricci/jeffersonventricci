@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F0EFE0">
+  <title>Vértice | Gestão Comercial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/design-refresh.css">
+  <link rel="stylesheet" href="css/vibrant-ui.css">
+  <link rel="stylesheet" href="css/dashboard-accessibility.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Vértice - Dashboard">
+        <span class="brand-mark">V</span><span class="brand-lockup"><span class="brand-name">vértice</span><small>CRM</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link active" href="#dashboard" data-route="dashboard"><span class="nav-icon">▦</span>Dashboard</a>
+        <a class="nav-link" href="#leads" data-route="leads"><span class="nav-icon">♧</span>Leads</a>
+        <a class="nav-link" href="#oportunidades" data-route="oportunidades"><span class="nav-icon">◎</span>Oportunidades</a>
+        <a class="nav-link" href="#clientes" data-route="clientes"><span class="nav-icon">▣</span>Clientes</a>
+        <a class="nav-link" href="#atividades" data-route="atividades"><span class="nav-icon">◷</span>Atividades</a>
+        <a class="nav-link" href="#relatorios" data-route="relatorios"><span class="nav-icon">▥</span>Relatórios</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link" href="#configuracoes" data-route="configuracoes"><span class="nav-icon">⚙</span>Configurações</a>
+        <a class="sidebar-help" href="#ajuda" aria-label="Abrir central de ajuda"><div class="help-icon">?</div><div><strong>Precisa de ajuda?</strong><small>Acesse nossa central</small></div><span class="help-arrow">→</span></a>
+        <button class="user-mini profile-menu-trigger" type="button" data-profile-menu aria-label="Abrir menu do usuário"><div class="avatar" data-user-avatar>JM</div><div class="user-meta"><strong data-user-name>Jefferson Magno</strong><small data-user-role>Administrador</small></div><span class="more">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Ativar tema escuro" title="Alternar tema">☾</button>
+          <div class="global-search-wrap"><label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Buscar no Vértice..." autocomplete="off" aria-label="Buscar em todo o Vértice" aria-controls="globalSearchResults" aria-expanded="false"><kbd>Ctrl K</kbd></label><div class="global-search-results" id="globalSearchResults" role="listbox" hidden></div></div>
+          <button class="icon-button leads-shortcut" type="button" aria-label="Abrir Leads" title="Leads" onclick="location.hash='#leads'">♧</button>
+          <button class="top-avatar profile-menu-trigger" type="button" data-profile-menu aria-label="Abrir menu do perfil"><span data-user-avatar>JM</span></button>
+        </div>
+      </header>
+      <section class="page-content" id="pageContent" aria-live="polite"></section>
+      <footer class="footer">Vértice <span>•</span> Protótipo funcional 0.5.22 <span class="footer-right" id="footerStorageStatus">Ambiente de demonstração</span></footer>
+    </main>
+  </div>
+  <div class="user-menu-popover" id="userMenuPopover" role="menu" aria-label="Opções da conta" hidden><button type="button" data-user-action="profile" role="menuitem"><span>◉</span><span><b>Meu perfil</b><small>Dados pessoais e identificação</small></span></button><button type="button" data-user-action="settings" role="menuitem"><span>⚙</span><span><b>Configurações</b><small>Preferências do sistema</small></span></button><button type="button" data-user-action="switch" role="menuitem"><span>⇄</span><span><b>Trocar usuário</b><small>Entrar com outra conta</small></span></button><div class="menu-divider"></div><button type="button" class="logout-menu-item" data-user-action="logout" role="menuitem"><span>↪</span><span><b>Sair</b><small>Encerrar esta sessão</small></span></button></div>
+  <div class="modal-backdrop" id="logoutModal" hidden><section class="opp-modal logout-modal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle"><button class="modal-close" type="button" data-close-logout aria-label="Fechar">×</button><div class="logout-icon">↪</div><h2 id="logoutTitle">Deseja sair do Vértice?</h2><p>Este protótipo não possui autenticação real. Você retornará à tela de login. Seus dados locais serão preservados neste navegador.</p><div class="modal-actions"><button class="secondary-button" type="button" data-close-logout>Cancelar</button><button class="danger-button" type="button" id="confirmLogout">Sair do sistema</button></div></section></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data/mock-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-sync.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/sidebar.js"></script>
+  <script src="js/modules/dashboard.js"></script>
+  <script src="js/modules/leads.js"></script>
+  <script src="js/modules/opportunities.js"></script>
+  <script src="js/modules/clients.js"></script>
+  <script src="js/modules/activities.js"></script>
+  <script src="js/modules/reports.js"></script>
+  <script src="js/modules/analysis.js"></script>
+  <script src="js/modules/settings.js"></script>
+  <script src="js/modules/profile.js"></script>
+  <script src="js/modules/users.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
