@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eletrons Tec — Elétrica Residencial, Iluminação LED e Projetos NBR 5410</title>
+  <meta name="description" content="Serviços elétricos residenciais e técnicos em Ferraz de Vasconcelos e região. Instalação elétrica, tomadas, fiação, iluminação LED, automação e acréscimo de carga com TRT na norma NBR 5410." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Electrician",
+    "name": "Eletrons Tec",
+    "description": "Empresa especializada em instalações elétricas residenciais, iluminação LED, manutenção preventiva e corretiva, automação e acréscimo de carga com emissão de TRT conforme norma NBR 5410.",
+    "telephone": "+55-11-94020-0288",
+    "email": "jefferson_carlos21@hotmail.com",
+    "taxID": "39.151.109/0001-65",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Arco-Íris, 60 - Parque São Francisco",
+      "addressLocality": "Ferraz de Vasconcelos",
+      "addressRegion": "SP",
+      "postalCode": "08526-285",
+      "addressCountry": "BR"
+    },
+    "areaServed": ["Ferraz de Vasconcelos", "Poá", "Suzano", "Itaquaquecetuba", "Mogi das Cruzes", "Zona Leste de São Paulo"],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "9"
+    }
+  }
+  </script>
+</head>
+<body class="antialiased selection:bg-accent-volt selection:text-surface-dark">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-surface-dark/95 backdrop-blur border-b border-surface-slate">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-3 focus-ring-dark rounded-md shrink-0">
+        <span class="w-10 h-10 rounded-lg bg-accent-volt flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(253,224,71,0.35)]" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L4 14H11L9 22L20 10H13L13 2Z" fill="#0F1114"/>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="font-display font-extrabold text-xl tracking-tight text-white">ELETRONS TEC</span>
+          <span class="font-mono text-[11px] text-accent-mint">NBR 5410 · TRT</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200" aria-label="Navegação principal">
+        <a href="#servicos" class="hover:text-accent-volt transition-colors focus-ring-dark rounded px-1 py-1">Serviços</a>
+        <a href="#processo" class="hover:text-accent-volt transition-colors focus-ring-dark rounded px-1 py-1">Como trabalhamos</a>
+        <a href="#avaliacoes" class="hover:text-accent-volt transition-colors focus-ring-dark rounded px-1 py-1">Avaliações</a>
+        <a href="#duvidas" class="hover:text-accent-volt transition-colors focus-ring-dark rounded px-1 py-1">Dúvidas</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Wall Light Switch Dark Mode Toggle -->
+        <button id="themeSwitchBtn" type="button" class="wall-switch-plate focus-ring-dark" role="switch" aria-checked="false" aria-label="Alternar modo claro e escuro" title="Interruptor: Modo Claro / Escuro">
+          <span class="wall-switch-housing" aria-hidden="true">
+            <span class="wall-switch-rocker">
+              <span class="wall-switch-led"></span>
+            </span>
+          </span>
+          <span id="themeSwitchLabel" class="hidden sm:inline font-mono text-[11px] font-semibold text-slate-200">CLARO</span>
+        </button>
+
+        <a href="tel:+5511940200288" class="hidden xl:inline-flex items-center gap-2 text-sm font-mono text-slate-300 hover:text-white px-2 py-2 rounded-md focus-ring-dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (11) 94020-0288
+        </a>
+
+        <a href="https://wa.me/5511940200288?text=Ol%C3%A1%2C%20Eletrons%20Tec!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20servi%C3%A7o%20el%C3%A9trico." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-electric btn-electric-whatsapp items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-accent-whatsapp hover:bg-accent-whatsappHover text-white text-sm font-semibold focus-ring-dark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp
+        </a>
+
+        <button id="mobileMenuBtn" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-surface-slate text-white hover:bg-surface-slate/60 focus-ring-dark" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+          <svg id="menuIconOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="menuIconClose" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-surface-dark border-t border-surface-slate px-5 py-4 space-y-3">
+      <a href="#servicos" class="mobile-nav-link block py-2.5 text-base font-medium text-slate-200 hover:text-accent-volt">Serviços</a>
+      <a href="#processo" class="mobile-nav-link block py-2.5 text-base font-medium text-slate-200 hover:text-accent-volt">Como trabalhamos</a>
+      <a href="#avaliacoes" class="mobile-nav-link block py-2.5 text-base font-medium text-slate-200 hover:text-accent-volt">Avaliações</a>
+      <a href="#duvidas" class="mobile-nav-link block py-2.5 text-base font-medium text-slate-200 hover:text-accent-volt">Dúvidas</a>
+      <div class="pt-2 flex flex-col gap-2.5 border-t border-surface-slate">
+        <a href="tel:+5511940200288" class="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-lg border border-surface-slate text-slate-200 font-mono text-sm">Ligar: (11) 94020-0288</a>
+        <a href="https://wa.me/5511940200288?text=Ol%C3%A1%2C%20Eletrons%20Tec!%20Preciso%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-electric btn-electric-whatsapp inline-flex items-center justify-center gap-2 min-h-[44px] rounded-lg bg-accent-whatsapp text-white font-semibold text-sm">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero-grid-bg text-white relative overflow-hidden">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Copy & Primary CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#1A2026] border border-surface-slate font-mono text-xs text-accent-mint shadow-[0_0_12px_rgba(68,255,209,0.15)]">
+                <span class="w-2 h-2 rounded-full bg-accent-mint animate-pulse"></span>
+                Norma NBR 5410
+              </span>
+              <span class="inline-flex items-center px-3 py-1.5 rounded-md bg-[#1A2026] border border-surface-slate font-mono text-xs text-accent-volt">
+                Emissão de TRT
+              </span>
+              <span class="inline-flex items-center px-3 py-1.5 rounded-md bg-[#1A2026] border border-surface-slate font-mono text-xs text-slate-200">
+                5.0 ★ · 9 avaliações
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-[clamp(2rem,4.5vw,3.35rem)] leading-[1.08] tracking-tight text-white">
+              Instalações elétricas, tomadas, fiação e iluminação LED executadas com segurança técnica.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-[60ch]">
+              Atendimento residencial, comercial e técnico em <strong class="text-white font-semibold">Ferraz de Vasconcelos e região</strong>. Do reparo rápido no dia a dia ao dimensionamento de carga, quadros elétricos e automação.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a href="#orcamento" class="btn-electric btn-electric-volt inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3 rounded-lg bg-accent-volt hover:bg-accent-voltHover text-surface-dark font-bold text-base focus-ring-dark">
+                <span>Solicitar orçamento rápido</span>
+                <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="https://wa.me/5511940200288?text=Ol%C3%A1%2C%20Eletrons%20Tec!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-electric btn-electric-whatsapp inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3 rounded-lg bg-accent-whatsapp hover:bg-accent-whatsappHover text-white font-semibold text-base border border-emerald-400/25 focus-ring-dark">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>Chamar no WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
+              <span class="inline-flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#44FFD1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Orçamento transparente antes de iniciar
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#44FFD1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                CNPJ 39.151.109/0001-65
+              </span>
+            </div>
+          </div>
+
+          <!-- Visual Showcase Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-xl overflow-hidden border border-surface-slate bg-[#161A1F] shadow-[0_0_32px_rgba(68,255,209,0.08)]">
+              <div class="relative aspect-[16/10] bg-surface-dark">
+                <img id="heroShowcaseImg" src="assets/quadro-eletrico.jpg" alt="Quadro de distribuição elétrica organizado com disjuntores e fiação dimensionada" class="w-full h-full object-cover" />
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span id="heroShowcaseCaption" class="px-3 py-1.5 rounded-md bg-surface-dark/90 border border-surface-slate font-mono text-xs text-slate-100">
+                    Quadro &amp; Proteção · Padrão NBR 5410
+                  </span>
+                </div>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-3 border-t border-surface-slate">
+                <span class="text-xs text-slate-400 font-mono">Frentes de atuação</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-hero-view="panel" class="hero-switch-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-accent-volt text-surface-dark transition-colors focus-ring-dark">
+                    Quadros &amp; Carga
+                  </button>
+                  <button type="button" data-hero-view="led" class="hero-switch-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-surface-slate text-slate-200 hover:text-white transition-colors focus-ring-dark">
+                    Iluminação LED
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Animated Electric Current Divider -->
+      <div class="electric-track" aria-hidden="true"></div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="bg-surface-muted dark:bg-[#12161C] border-b border-slate-200 dark:border-surface-slate transition-colors">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+        <div class="flex items-start gap-3">
+          <span class="w-10 h-10 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-accent-teal dark:text-accent-mint flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <div>
+            <p class="font-display font-bold text-base text-ink-primary dark:text-white">Norma NBR 5410</p>
+            <p class="text-xs text-ink-secondary dark:text-slate-400">Dimensionamento seguro de cabos e disjuntores</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-accent-amber dark:text-accent-volt flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <div>
+            <p class="font-display font-bold text-base text-ink-primary dark:text-white">Emissão de TRT</p>
+            <p class="text-xs text-ink-secondary dark:text-slate-400">Documentação técnica para acréscimo de carga</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-accent-amber dark:text-accent-volt flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <div>
+            <p class="font-display font-bold text-base text-ink-primary dark:text-white">Nota 5.0 de clientes</p>
+            <p class="text-xs text-ink-secondary dark:text-slate-400">9 avaliações elogiando prazo e acabamento</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-10 h-10 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-accent-teal dark:text-accent-mint flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <p class="font-display font-bold text-base text-ink-primary dark:text-white">Base em Ferraz de Vasconcelos</p>
+            <p class="text-xs text-ink-secondary dark:text-slate-400">Atendimento ágil no Alto Tietê e Zona Leste</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES CATALOG -->
+    <section id="servicos" class="py-16 sm:py-20 bg-white dark:bg-[#0B0D10] transition-colors">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="flex flex-col gap-6 mb-10 reveal">
+          <div class="max-w-[680px]">
+            <h2 class="font-display font-bold text-[clamp(1.65rem,3vw,2.35rem)] leading-tight text-ink-primary dark:text-white">
+              Serviços elétricos do básico ao técnico
+            </h2>
+            <p class="mt-2.5 text-ink-secondary dark:text-slate-400 text-base leading-relaxed">
+              Selecione uma tag abaixo para encontrar rapidamente o serviço ideal — da troca de tomadas e perfil de LED até projetos de entrada coletiva e comandos elétricos.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filtrar serviços por tag">
+            <button type="button" role="tab" aria-selected="true" data-filter="todos" data-tag-tone="volt" class="service-tab filter-tag focus-ring">
+              <span class="tag-led-dot" aria-hidden="true"></span>
+              <span>Todos</span>
+              <span class="tag-count">10</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="residencial" data-tag-tone="amber" class="service-tab filter-tag focus-ring">
+              <span class="tag-led-dot" aria-hidden="true"></span>
+              <span>Residencial &amp; Dia a Dia</span>
+              <span class="tag-count">5</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="tecnico" data-tag-tone="mint" class="service-tab filter-tag focus-ring">
+              <span class="tag-led-dot" aria-hidden="true"></span>
+              <span>Técnico &amp; Carga</span>
+              <span class="tag-count">5</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="iluminacao" data-tag-tone="amber" class="service-tab filter-tag focus-ring">
+              <span class="tag-led-dot" aria-hidden="true"></span>
+              <span>Iluminação &amp; LED</span>
+              <span class="tag-count">1</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="manutencao" data-tag-tone="amber" class="service-tab filter-tag focus-ring">
+              <span class="tag-led-dot" aria-hidden="true"></span>
+              <span>Reparo &amp; Manutenção</span>
+              <span class="tag-count">2</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="automacao" data-tag-tone="mint" class="service-tab filter-tag focus-ring">
+              <span class="tag-led-dot" aria-hidden="true"></span>
+              <span>Automação</span>
+              <span class="tag-count">1</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="projetos" data-tag-tone="mint" class="service-tab filter-tag focus-ring">
+              <span class="tag-led-dot" aria-hidden="true"></span>
+              <span>Projetos &amp; TRT</span>
+              <span class="tag-count">4</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal"></div>
+      </div>
+    </section>
+
+    <!-- REAL WORK + 4-STEP PROCESS -->
+    <section id="processo" class="bg-surface-dark text-white relative">
+      <div class="electric-track electric-track-amber" aria-hidden="true"></div>
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <!-- Aligned Equal-Height Container -->
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch reveal">
+          <!-- Left Column: Unified Card filling same height as Right 2x2 Grid -->
+          <div class="lg:col-span-5 flex flex-col justify-between p-6 sm:p-7 rounded-xl bg-[#161A20] border border-surface-slate">
+            <div class="space-y-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0F1114] border border-surface-slate font-mono text-xs text-accent-mint">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent-mint"></span>
+                MÉTODO DE EXECUÇÃO
+              </span>
+              <h2 class="font-display font-bold text-[clamp(1.65rem,2.8vw,2.2rem)] leading-tight text-white">
+                Acabamento limpo por fora, cálculo técnico por dentro
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Cada serviço segue um roteiro claro para evitar retrabalho, aquecimento de fios ou quedas de disjuntor depois da entrega.
+              </p>
+            </div>
+
+            <div class="mt-6 rounded-xl overflow-hidden border border-surface-slate bg-[#0F1114] group">
+              <div class="overflow-hidden">
+                <img id="processLedImg" src="assets/perfil-led.jpeg" alt="Instalação real de iluminação em perfil de LED em marcenaria executada pela Eletrons Tec" class="w-full h-52 sm:h-56 object-cover transition-transform duration-500 group-hover:scale-105" />
+              </div>
+              <div class="px-4 py-3 flex items-center justify-between gap-2 text-xs text-slate-300 border-t border-surface-slate">
+                <span>Projeto real: perfil de LED embutido</span>
+                <span class="font-mono text-accent-volt">Eletrons Tec</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 2x2 Animated Process Cards stretched to equal height -->
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+            <div data-led="volt" class="process-card flex flex-col justify-between p-6 rounded-xl bg-[#161A20] border border-surface-slate">
+              <div>
+                <span class="process-step-num font-mono text-base font-bold text-accent-volt">01</span>
+                <h3 class="mt-2.5 font-display font-bold text-xl text-white">Avaliação do local</h3>
+                <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                  Levantamento dos circuitos existentes, estado da fiação, pontos de tomada e necessidade real de carga do imóvel.
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-surface-slate/70 font-mono text-[11px] text-slate-400">DIAGNÓSTICO INICIAL</div>
+            </div>
+
+            <div data-led="mint" class="process-card flex flex-col justify-between p-6 rounded-xl bg-[#161A20] border border-surface-slate">
+              <div>
+                <span class="process-step-num font-mono text-base font-bold text-accent-mint">02</span>
+                <h3 class="mt-2.5 font-display font-bold text-xl text-white">Dimensionamento NBR 5410</h3>
+                <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                  Definição correta da bitola dos cabos, conduítes, disjuntores, DR e DPS, com orçamento claro antes de executar.
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-surface-slate/70 font-mono text-[11px] text-slate-400">PROJETO &amp; PROTEÇÃO</div>
+            </div>
+
+            <div data-led="mint" class="process-card flex flex-col justify-between p-6 rounded-xl bg-[#161A20] border border-surface-slate">
+              <div>
+                <span class="process-step-num font-mono text-base font-bold text-accent-mint">03</span>
+                <h3 class="mt-2.5 font-display font-bold text-xl text-white">Execução organizada</h3>
+                <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                  Passagem de fiação sem emendas improvisadas, quadros identificados e cuidado com móveis, paredes e limpeza do ambiente.
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-surface-slate/70 font-mono text-[11px] text-slate-400">ACABAMENTO LIMPO</div>
+            </div>
+
+            <div data-led="volt" class="process-card flex flex-col justify-between p-6 rounded-xl bg-[#161A20] border border-surface-slate">
+              <div>
+                <span class="process-step-num font-mono text-base font-bold text-accent-volt">04</span>
+                <h3 class="mt-2.5 font-display font-bold text-xl text-white">Testes sob carga e entrega</h3>
+                <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                  Medição de tensão, verificação de aterramento e testes reais de todos os circuitos, com suporte pós-obra.
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-surface-slate/70 font-mono text-[11px] text-slate-400">VALIDAÇÃO FINAL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="electric-track" aria-hidden="true"></div>
+    </section>
+
+    <!-- CLIENT REVIEWS -->
+    <section id="avaliacoes" class="py-16 sm:py-20 bg-surface-muted dark:bg-[#12161C] border-b border-slate-200 dark:border-surface-slate transition-colors">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <h2 class="font-display font-bold text-[clamp(1.65rem,3vw,2.35rem)] leading-tight text-ink-primary dark:text-white">
+              O que os clientes dizem da Eletrons Tec
+            </h2>
+            <p class="mt-2 text-ink-secondary dark:text-slate-400 text-base">
+              Avaliações registradas por clientes atendidos em instalações, luminárias, ventiladores, torneiras elétricas e obras completas.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-white dark:bg-[#161A20] border border-slate-200 dark:border-surface-slate self-start">
+            <span class="text-accent-amber dark:text-accent-volt font-bold text-lg" aria-hidden="true">★★★★★</span>
+            <span class="font-mono text-sm font-semibold text-ink-primary dark:text-white">5.0</span>
+            <span class="text-xs text-ink-secondary dark:text-slate-400">(9 clientes)</span>
+          </div>
+        </div>
+
+        <div id="reviewsGrid" class="grid md:grid-cols-3 gap-5 reveal"></div>
+
+        <div class="mt-8 text-center">
+          <button id="toggleReviewsBtn" type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-white dark:bg-[#161A20] border border-slate-300 dark:border-surface-slate hover:border-surface-dark dark:hover:border-accent-mint text-ink-primary dark:text-white text-sm font-semibold transition-colors focus-ring">
+            Ver todas as 9 avaliações
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE FORM + DIRECT SUPPORT (BALANCED MATCHING CONTAINERS) -->
+    <section id="orcamento" class="py-16 sm:py-20 bg-white dark:bg-[#0B0D10] transition-colors">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch reveal">
+          <!-- Left Matching Card Container (matches right form card) -->
+          <div class="lg:col-span-5 flex flex-col justify-between p-6 sm:p-8 rounded-xl bg-surface-muted dark:bg-[#161A20] border border-slate-200 dark:border-surface-slate space-y-6">
+            <div>
+              <h2 class="font-display font-bold text-[clamp(1.65rem,2.8vw,2.2rem)] leading-tight text-ink-primary dark:text-white">
+                Peça seu orçamento em menos de 1 minuto
+              </h2>
+              <p class="mt-3 text-ink-secondary dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                Escolha o serviço, informe seu bairro e descreva rapidamente o que precisa. A mensagem já sai pronta para envio direto no WhatsApp da Eletrons Tec.
+              </p>
+            </div>
+
+            <div class="space-y-3.5">
+              <p class="font-display font-bold text-base text-ink-primary dark:text-white">Canais diretos de contato e suporte</p>
+
+              <a href="https://wa.me/5511940200288?text=Ol%C3%A1%2C%20Eletrons%20Tec!%20Preciso%20de%20suporte%20ou%20or%C3%A7amento%20el%C3%A9trico." target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3.5 rounded-lg bg-white dark:bg-[#0F1114] border border-slate-200 dark:border-surface-slate hover:border-emerald-500 dark:hover:border-emerald-400 hover:shadow-[0_0_16px_rgba(34,197,94,0.2)] transition-all focus-ring">
+                <span class="w-10 h-10 rounded-lg bg-accent-whatsapp text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </span>
+                <div>
+                  <p class="text-xs text-ink-secondary dark:text-slate-400">WhatsApp &amp; Suporte Rápido</p>
+                  <p class="font-mono font-semibold text-sm text-ink-primary dark:text-white">+55 (11) 94020-0288</p>
+                </div>
+              </a>
+
+              <a href="tel:+5511940200288" class="flex items-center gap-3.5 p-3.5 rounded-lg bg-white dark:bg-[#0F1114] border border-slate-200 dark:border-surface-slate hover:border-sky-500 dark:hover:border-sky-400 hover:shadow-[0_0_16px_rgba(56,189,248,0.2)] transition-all focus-ring">
+                <span class="w-10 h-10 rounded-lg bg-surface-dark dark:bg-sky-950/70 text-accent-volt dark:text-sky-400 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <div>
+                  <p class="text-xs text-ink-secondary dark:text-slate-400">Ligação direta</p>
+                  <p class="font-mono font-semibold text-sm text-ink-primary dark:text-white">(11) 94020-0288</p>
+                </div>
+              </a>
+
+              <a href="mailto:jefferson_carlos21@hotmail.com" class="flex items-center gap-3.5 p-3.5 rounded-lg bg-white dark:bg-[#0F1114] border border-slate-200 dark:border-surface-slate hover:border-red-500 dark:hover:border-red-400 hover:shadow-[0_0_16px_rgba(248,113,113,0.2)] transition-all focus-ring">
+                <span class="w-10 h-10 rounded-lg bg-teal-50 dark:bg-red-950/60 text-accent-teal dark:text-red-400 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-xs text-ink-secondary dark:text-slate-400">E-mail para projetos e plantas</p>
+                  <p class="text-sm font-medium text-ink-primary dark:text-white truncate">jefferson_carlos21@hotmail.com</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right 3-Field Form (single full-width WhatsApp button, no "Copiar texto") -->
+          <div class="lg:col-span-7 flex">
+            <form id="quoteForm" class="w-full flex flex-col justify-between p-6 sm:p-8 rounded-xl bg-surface-muted dark:bg-[#161A20] border border-slate-200 dark:border-surface-slate space-y-5" novalidate>
+              <div class="space-y-5">
+                <div>
+                  <label for="serviceSelect" class="block text-sm font-semibold text-ink-primary dark:text-white mb-1.5">
+                    1. Qual serviço você precisa?
+                  </label>
+                  <select id="serviceSelect" name="service" class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#0F1114] border border-slate-300 dark:border-surface-slate text-ink-primary dark:text-white text-sm focus-ring">
+                    <option value="Instalação Elétrica Residencial (tomadas, fiação e quadro)">Instalação Elétrica Residencial (tomadas, fiação e quadro)</option>
+                    <option value="Instalação de Iluminação e Perfil de LED">Instalação de Iluminação e Perfil de LED</option>
+                    <option value="Manutenção Corretiva (reparos, disjuntor ou curto)">Manutenção Corretiva (reparos, disjuntor ou curto)</option>
+                    <option value="Manutenção Preventiva">Manutenção Preventiva</option>
+                    <option value="Automação Residencial">Automação Residencial</option>
+                    <option value="Acréscimo de Carga com Emissão de TRT">Acréscimo de Carga com Emissão de TRT</option>
+                    <option value="Projeto de Padrão Coletivo de Entrada">Projeto de Padrão Coletivo de Entrada</option>
+                    <option value="Comandos Elétricos">Comandos Elétricos</option>
+                    <option value="Projeto de Planta Baixa Elétrica">Projeto de Planta Baixa Elétrica</option>
+                    <option value="Consultoria Elétrica">Consultoria Elétrica</option>
+                    <option value="Outro serviço elétrico">Outro serviço elétrico</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="locationInput" class="block text-sm font-semibold text-ink-primary dark:text-white mb-1.5">
+                    2. Seu bairro e cidade
+                  </label>
+                  <input id="locationInput" name="location" type="text" placeholder="Ex.: Parque São Francisco, Ferraz de Vasconcelos" class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#0F1114] border border-slate-300 dark:border-surface-slate text-ink-primary dark:text-white text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-ring" required />
+                  <p id="locationError" class="hidden mt-1.5 text-xs font-medium text-red-600 dark:text-red-400">Informe pelo menos o bairro ou a cidade para calcular o atendimento.</p>
+                </div>
+
+                <div>
+                  <label for="detailsInput" class="block text-sm font-semibold text-ink-primary dark:text-white mb-1.5">
+                    3. Descreva rapidamente o serviço
+                  </label>
+                  <textarea id="detailsInput" name="details" rows="3" placeholder="Ex.: Instalar 4 tomadas 220V, trocar disjuntor do chuveiro ou instalar perfil de LED na sala." class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#0F1114] border border-slate-300 dark:border-surface-slate text-ink-primary dark:text-white text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-ring"></textarea>
+                </div>
+
+                <!-- Live WhatsApp Preview -->
+                <div class="p-4 rounded-lg bg-white dark:bg-[#0F1114] border border-slate-200 dark:border-surface-slate">
+                  <p class="font-mono text-[11px] text-accent-teal dark:text-accent-mint mb-1.5">PRÉVIA DA MENSAGEM PARA O WHATSAPP</p>
+                  <p id="messagePreview" class="text-xs text-ink-secondary dark:text-slate-300 whitespace-pre-line leading-relaxed"></p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-1">
+                <button type="submit" class="btn-electric btn-electric-whatsapp w-full inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3 rounded-lg bg-accent-whatsapp hover:bg-accent-whatsappHover text-white font-bold text-base border border-emerald-400/20 focus-ring">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span>Enviar orçamento no WhatsApp</span>
+                  <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <p class="text-xs text-ink-secondary dark:text-slate-400 text-center">Seus dados não ficam salvos no site — servem apenas para montar sua mensagem direta no WhatsApp.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="duvidas" class="py-16 sm:py-20 bg-surface-muted dark:bg-[#12161C] border-t border-slate-200 dark:border-surface-slate transition-colors">
+      <div class="max-w-[880px] mx-auto px-5 sm:px-8 reveal">
+        <div class="mb-8">
+          <h2 class="font-display font-bold text-[clamp(1.65rem,3vw,2.25rem)] leading-tight text-ink-primary dark:text-white">
+            Dúvidas frequentes
+          </h2>
+          <p class="mt-2 text-ink-secondary dark:text-slate-400 text-base">
+            Respostas diretas sobre atendimento, norma NBR 5410 e como funciona o orçamento.
+          </p>
+        </div>
+
+        <div id="faqList" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface-dark text-slate-300 relative">
+    <div class="electric-track electric-track-amber" aria-hidden="true"></div>
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-md bg-accent-volt flex items-center justify-center" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14H11L9 22L20 10H13L13 2Z" fill="#0F1114"/></svg>
+          </span>
+          <span class="font-display font-extrabold text-lg text-white">ELETRONS TEC</span>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Soluções elétricas residenciais, comerciais e técnicas baseadas na norma NBR 5410, com foco em segurança e acabamento limpo.
+        </p>
+        <p class="font-mono text-xs text-accent-mint">CNPJ 39.151.109/0001-65</p>
+      </div>
+
+      <div class="space-y-2.5 text-sm">
+        <p class="font-display font-bold text-white text-base">Localização &amp; Atendimento</p>
+        <p class="text-slate-400">Rua Arco-Íris, 60 — Parque São Francisco</p>
+        <p class="text-slate-400">Ferraz de Vasconcelos - SP · CEP 08526-285</p>
+        <p class="text-slate-400">Atendimento em Ferraz de Vasconcelos, Alto Tietê e região.</p>
+      </div>
+
+      <!-- Neon Transparent Icons for Contact & Support -->
+      <div class="space-y-2.5 text-sm">
+        <p class="font-display font-bold text-white text-base">Contato &amp; Suporte</p>
+        <div class="flex flex-col items-start gap-2 pt-1">
+          <a href="https://wa.me/5511940200288" target="_blank" rel="noopener noreferrer" class="neon-contact-link focus-ring-dark rounded-md" aria-label="WhatsApp +55 11 94020-0288">
+            <svg class="neon-icon-whatsapp shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span class="font-mono text-slate-200 hover:text-emerald-400 transition-colors">+55 (11) 94020-0288</span>
+          </a>
+
+          <a href="tel:+5511940200288" class="neon-contact-link focus-ring-dark rounded-md" aria-label="Telefone (11) 94020-0288">
+            <svg class="neon-icon-phone shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="font-mono text-slate-200 hover:text-sky-400 transition-colors">(11) 94020-0288</span>
+          </a>
+
+          <a href="mailto:jefferson_carlos21@hotmail.com" class="neon-contact-link focus-ring-dark rounded-md" aria-label="E-mail jefferson_carlos21@hotmail.com">
+            <svg class="neon-icon-email shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span class="text-slate-200 hover:text-red-400 transition-colors break-all">jefferson_carlos21@hotmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-surface-slate">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <span>© Eletrons Tec. Todos os direitos reservados.</span>
+        <span class="font-mono">NBR 5410 · TRT · Eletricista de Manutenção</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP SUPPORT BUTTON (RAISED HIGHER FOR FREE HOSTING BADGES) -->
+  <a href="https://wa.me/5511940200288?text=Ol%C3%A1%2C%20Eletrons%20Tec!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20ou%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Eletrons Tec no WhatsApp" class="btn-electric btn-electric-whatsapp fixed bottom-20 sm:bottom-24 right-5 z-40 inline-flex items-center gap-2.5 min-h-[50px] px-4 py-3 rounded-full bg-accent-whatsapp hover:bg-accent-whatsappHover text-white font-semibold text-sm border border-emerald-400/30 focus-ring-dark">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span class="hidden sm:inline">Suporte WhatsApp</span>
+  </a>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-36 sm:bottom-40 right-5 z-50 px-4 py-3 rounded-lg bg-surface-dark text-white border border-accent-mint text-sm font-medium shadow-xl"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
