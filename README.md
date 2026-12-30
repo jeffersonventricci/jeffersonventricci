@@ -4,10 +4,9 @@
 
 *Explorando ideias, criando interfaces e transformando conceitos em experiências digitais.*
 
-[https://img.shields.io/badge/UI%20%26%20UX%20Design-7C5CFC?style=for-the-badge&logo=figma&logoColor=white]
-[https://img.shields.io/badge/Web%20%26%20Mobile-2563EB?style=for-the-badge]
-[https://img.shields.io/badge/Front--end-em%20estudo-10B981?style=for-the-badge]
-[https://img.shields.io/badge/Game%20Dev-F59E0B?style=for-the-badge&logo=godotengine&logoColor=white]
+![UI Design](https://img.shields.io/badge/UI%20Design-7C5CFC?style=for-the-badge)
+![Web & Mobile](https://img.shields.io/badge/Web%20%26%20Mobile-2563EB?style=for-the-badge)
+![Front-end](https://img.shields.io/badge/Front--end-em%20estudo-16A085?style=for-the-badge)
 
 ---
 
@@ -41,9 +40,9 @@ Atualmente, estou evoluindo minhas habilidades em **desenvolvimento Front-end** 
 
 **Front-end**
 
-[https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white]
-[https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white]
-[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=222222]
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=222222)
 
 **Design & Prototipação**
 
