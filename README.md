@@ -1,19 +1,13 @@
-<div align="center">
+# 🕹️ Olá, eu sou Jefferson Magno
 
-# 🕹️ PLAYER 1: JEFFERSON MAGNO
-
-### `UI/UX Design` · `Web & Mobile` · `Front-end` · `Game Dev`
+### UI/UX Design · Web & Mobile · Front-end · Game Dev
 
 *Explorando ideias, criando interfaces e transformando conceitos em experiências digitais.*
 
-<br>
-
-[https://img.shields.io/badge/UI%2FUX%20Design-7C5CFC?style=for-the-badge&logo=figma&logoColor=white]
+[https://img.shields.io/badge/UI%20%26%20UX%20Design-7C5CFC?style=for-the-badge&logo=figma&logoColor=white]
 [https://img.shields.io/badge/Web%20%26%20Mobile-2563EB?style=for-the-badge]
-[https://img.shields.io/badge/Front--end-Em%20Evolu%C3%A7%C3%A3o-10B981?style=for-the-badge]
+[https://img.shields.io/badge/Front--end-em%20estudo-10B981?style=for-the-badge]
 [https://img.shields.io/badge/Game%20Dev-F59E0B?style=for-the-badge&logo=godotengine&logoColor=white]
-
-</div>
 
 ---
 
@@ -49,7 +43,7 @@ Atualmente, estou evoluindo minhas habilidades em **desenvolvimento Front-end** 
 
 [https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white]
 [https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white]
-[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111827]
+[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=222222]
 
 **Design & Prototipação**
 
@@ -60,25 +54,28 @@ Atualmente, estou evoluindo minhas habilidades em **desenvolvimento Front-end** 
 [https://img.shields.io/badge/Godot-478CBF?style=for-the-badge&logo=godotengine&logoColor=white]
 [https://img.shields.io/badge/Construct%202-00A2E8?style=for-the-badge]
 
-> *Em processo de aprendizado contínuo — as ferramentas acima representam tecnologias que estudo ativamente ou com as quais já desenvolvi projetos.*
+*Em processo de aprendizado contínuo — as ferramentas acima representam tecnologias que estudo ativamente ou com as quais já desenvolvi projetos.*
 
 ---
 
 ## 🗺️ Fases & Projetos em Destaque
 
 ### 🏡 Quest 01 — Landing Page de Móveis & Design de Interiores
+
 Landing page conceitual desenvolvida para uma marca fictícia de móveis e design de interiores.
 
 - **O que foi praticado:** estruturação em HTML, estilização e organização visual em CSS, layouts com **Flexbox e Grid** e responsividade para diferentes telas.
 - **Stack:** `HTML5` · `CSS3`
 
 ### 🎨 Quest 02 — UI/UX Design Mobile (Figma)
+
 Projetos de design de interfaces para dispositivos móveis com foco em clareza, fluidez e consistência visual.
 
 - **Conhecimentos aplicados:** UI Design mobile, UX Design, **Heurísticas de Usabilidade de Nielsen**, hierarquia visual, padrões de navegação e prototipação no Figma.
 - **Portfólio visual:** [Explorar projetos no Behance →](https://www.behance.net/jeffersventric)
 
 ### 🎮 Quest 03 — Jogos com Construct 2, Godot e I.A.
+
 Experimentos e projetos de desenvolvimento de jogos explorando mecânicas, interações, sistemas e organização de interfaces (HUD/menus).
 
 - **Jogue & teste:** [Acessar meus jogos no Itch.io →](https://jeff-snes.itch.io/)
@@ -105,17 +102,11 @@ Experimentos e projetos de desenvolvimento de jogos explorando mecânicas, inter
 
 Se quiser trocar ideias sobre interfaces, desenvolvimento, jogos ou tecnologia, chama para uma party:
 
-<div align="center">
-
 [[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white]](https://github.com/jeffersonventricci)
 [[https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white]](https://www.linkedin.com/in/jefferson-magno-ventricci/)
 [[https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=white]](https://www.behance.net/jeffersventric)
 [[https://img.shields.io/badge/Itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white]](https://jeff-snes.itch.io/)
 
-<br>
-
 ---
 
 *`PRESS START` · Feito com dedicação, curiosidade e vontade de evoluir. ✦*
-
-</div>
