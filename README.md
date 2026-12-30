@@ -7,7 +7,7 @@
 ![UI Design](https://img.shields.io/badge/UI%20Design-7C5CFC?style=for-the-badge)
 ![Web & Mobile](https://img.shields.io/badge/Web%20%26%20Mobile-2563EB?style=for-the-badge)
 ![Front-end](https://img.shields.io/badge/Front--end-em%20estudo-16A085?style=for-the-badge)
-![Construct 2](https://img.shields.io/badge/Construct%202-00A2E8?style=for-the-badge)
+![Construct 2/Godot](https://img.shields.io/badge/Construct%202-00A2E8?style=for-the-badge)
 
 ---
 
