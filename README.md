@@ -48,12 +48,12 @@ Atualmente, estou evoluindo minhas habilidades em **desenvolvimento Front-end** 
 
 **Design & Prototipação**
 
-[https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white]
+![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
 
 **Game Dev**
 
-[https://img.shields.io/badge/Godot-478CBF?style=for-the-badge&logo=godotengine&logoColor=white]
-[https://img.shields.io/badge/Construct%202-00A2E8?style=for-the-badge]
+![Godot](https://img.shields.io/badge/Godot-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)
+![Construct 2](https://img.shields.io/badge/Construct%202-00A2E8?style=for-the-badge)
 
 *Em processo de aprendizado contínuo — as ferramentas acima representam tecnologias que estudo ativamente ou com as quais já desenvolvi projetos.*
 
