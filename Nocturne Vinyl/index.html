@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nocturne Vinyl — Sala de Vinil Interativa</title>
+  <meta name="description" content="Nocturne Vinyl une atmosfera steampunk dos anos 80 e estética cyberpunk 2077 em uma sala de vinil interativa com 17 rádios MP3 24/7, 8 discos offline e app Android." />
+  <link rel="icon" href="./assets/nocturne-icon.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./landing.css" />
+</head>
+<body data-era="cyber" data-mode="dark">
+  <!-- ATMOSFERA DE FUNDO VIVA -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-aura"></div>
+    <div class="cyber-grid"></div>
+    <div class="spark-layer" id="spark-layer"></div>
+
+    <!-- Engrenagens Steampunk (aparecem no modo Steampunk 80s) -->
+    <svg class="gear-decor gear-1" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="50" cy="50" r="34" />
+      <circle cx="50" cy="50" r="14" />
+      <path d="M50 4v12M50 84v12M4 50h12M84 50h12M17 17l9 9M74 74l9 9M83 17l-9 9M26 74l-9 9" stroke-width="8" stroke-linecap="round"/>
+      <path d="M50 16v20M50 64v20M16 50h20M64 50h20" stroke-width="2"/>
+    </svg>
+    <svg class="gear-decor gear-2" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="50" cy="50" r="32" />
+      <circle cx="50" cy="50" r="10" />
+      <path d="M50 6v10M50 84v10M6 50h10M84 50h10M19 19l7 7M74 74l7 7M81 19l-7 7M26 74l-7 7" stroke-width="9" stroke-linecap="round"/>
+    </svg>
+    <svg class="gear-decor gear-3" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="50" cy="50" r="30" />
+      <circle cx="50" cy="50" r="12" />
+      <path d="M50 8v10M50 82v10M8 50h10M82 50h10M21 21l7 7M72 72l7 7M79 21l-7 7M28 72l-7 7" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- MODAL DE BOAS-VINDAS ANIMADA COM VITROLA GIRANDO -->
+  <div class="modal-backdrop" id="welcome-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-led-top"></div>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Fechar janela">×</button>
+
+      <div class="turntable-hero" aria-hidden="true">
+        <div class="plinth">
+          <div class="vinyl-disc">
+            <div class="vinyl-label">
+              <div class="vinyl-spindle"></div>
+            </div>
+          </div>
+          <div class="tonearm-pivot"></div>
+          <div class="tonearm"></div>
+        </div>
+      </div>
+
+      <h2 id="modal-title">Bem-vindo ao <span class="gradient-text">Nocturne Vinyl</span></h2>
+      <p>
+        Coloque a agulha no disco, escolha sua época favorita e transforme qualquer tela em uma sala de som viva — com chuva na janela, LED e rádios 24/7.
+      </p>
+
+      <div class="modal-era-switch" role="group" aria-label="Escolha a época do visual">
+        <button type="button" class="btn btn-secondary" data-set-era="steampunk"><span>⚙️ Steampunk 80s</span></button>
+        <button type="button" class="btn btn-primary" data-set-era="cyber"><span>⚡ Cyberpunk 2077</span></button>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn btn-primary btn-lg" href="./app/"><span>▶ Entrar na Sala</span></a>
+        <button type="button" class="btn btn-neon-border btn-lg" id="modal-explore"><span>Explorar a Página</span></button>
+      </div>
+
+      <label class="modal-skip">
+        <input type="checkbox" id="modal-skip" />
+        Não mostrar este aviso automaticamente
+      </label>
+    </div>
+  </div>
+
+  <div class="led-strip" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#topo">
+        <img class="brand-icon" src="./assets/nocturne-icon.jpg" alt="Ícone Nocturne Vinyl" />
+        <span>Nocturne Vinyl</span>
+        <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#ideia">A ideia</a>
+        <a href="#ambientes">Ambientes</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#android">Android</a>
+      </nav>
+
+      <div class="theme-controls">
+        <button type="button" class="pill-toggle" id="btn-era" title="Alternar entre Cyberpunk 2077 e Steampunk 80s">
+          <span class="dot"></span>
+          <span id="era-label">Cyberpunk 2077</span>
+        </button>
+        <button type="button" class="pill-toggle" id="btn-mode" title="Alternar entre modo Dark e Light">
+          <span id="mode-label">Dark</span>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="./app/"><span>Web App</span></a>
+        <a class="btn btn-primary" href="./downloads/nocturne-vinyl.apk" download="nocturne-vinyl.apk"><span>Baixar APK</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-era">
+            <span class="pulse-dot"></span>
+            <span id="hero-badge-text">Edição Cyberpunk 2077 • Neon &amp; LED Ativos</span>
+          </div>
+          <h1>Sua sala de vinil <span class="gradient-text">viva</span>, entre o latão e o neon.</h1>
+          <p class="hero-lead">
+            Coloque um disco para girar, acenda as válvulas ou o LED da mesa, escolha o clima atrás da janela em pixel art e ouça rádios MP3 24/7 sem anúncios — no navegador ou em segundo plano no Android.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="./app/"><span>▶ Abrir Web App</span></a>
+            <a class="btn btn-neon-border btn-lg" href="./downloads/nocturne-vinyl.apk" download="nocturne-vinyl.apk"><span>⬇ Baixar APK (Android)</span></a>
+          </div>
+          <div class="hero-chips">
+            <span class="hero-chip">17 rádios MP3 24/7</span>
+            <span class="hero-chip">8 discos demo offline</span>
+            <span class="hero-chip">4 cenários vivos</span>
+            <span class="hero-chip">Zero anúncios</span>
+          </div>
+        </div>
+
+        <div class="stage-card" aria-label="Prévia interativa dos ambientes">
+          <div class="stage-frame">
+            <img id="stage-img" class="stage-img" src="./app/assets/cyber-building.jpg" alt="Cyberpunk 2077 • Prédio" />
+            <div class="stage-overlay">
+              <div class="stage-caption">
+                <span id="stage-title">Cyberpunk 2077 • Prédio</span>
+                <small id="stage-sub">Cobertura neon acima da metrópole futurista</small>
+              </div>
+              <a class="btn btn-primary" href="./app/"><span>Entrar</span></a>
+            </div>
+          </div>
+          <div class="stage-tabs" role="tablist" aria-label="Escolha o ambiente da prévia">
+            <button type="button" class="stage-tab" data-scene="retro-house" aria-pressed="false">Retrô • Casa</button>
+            <button type="button" class="stage-tab" data-scene="retro-building" aria-pressed="false">Retrô • Prédio</button>
+            <button type="button" class="stage-tab active" data-scene="cyber-building" aria-pressed="true">Cyber • Prédio</button>
+            <button type="button" class="stage-tab" data-scene="cyber-house" aria-pressed="false">Cyber • Casa</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="led-strip" aria-hidden="true"></div>
+
+    <!-- A IDEIA -->
+    <section class="section" id="ideia">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">// A ideia por trás do projeto</div>
+          <h2 class="section-title">Por que o Nocturne Vinyl existe?</h2>
+          <p class="section-desc">
+            Players comuns são frios e feitos só para clicar e minimizar. O Nocturne Vinyl nasceu para devolver o prazer tátil de estar no seu canto, girar um vinil e deixar a luz e o som cuidarem do resto.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <article class="glow-card story-card reveal">
+            <div class="story-num">01 / Atmosfera</div>
+            <h3>Um refúgio para foco e descanso</h3>
+            <p>
+              Feito para acompanhar programação, estudos, leitura ou madrugadas tranquilas. Do clique mecânico do interruptor ao brilho das trilhas do disco, tudo cria presença real sem distrair.
+            </p>
+          </article>
+          <article class="glow-card story-card reveal">
+            <div class="story-num">02 / Liberdade</div>
+            <h3>Sem conta, sem banners, sem servidor</h3>
+            <p>
+              Nada de cadastro ou assinatura obrigatória. Suas fotos nos porta-retratos, cores do LED e preferências ficam guardadas localmente no seu próprio dispositivo.
+            </p>
+          </article>
+          <article class="glow-card story-card reveal">
+            <div class="story-num">03 / Evolução</div>
+            <h3>Da web direto para o seu Android</h3>
+            <p>
+              Funciona liso no navegador e também como APK nativo com rotação vertical/horizontal, tela cheia imersiva e player de mídia direto na barra de notificações e na tela de bloqueio.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 AMBIENTES -->
+    <section class="section" id="ambientes">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">// 4 cenários originais</div>
+          <h2 class="section-title">Alterne entre duas épocas quando quiser</h2>
+          <p class="section-desc">
+            Do calor nostálgico em madeira e latão dos anos 80 até a cobertura futurista iluminada por neon em 2077.
+          </p>
+        </div>
+
+        <div class="scenes-grid">
+          <article class="glow-card scene-card reveal">
+            <div class="scene-card-media">
+              <img src="./app/assets/retro-house.jpg" alt="Ambiente Retrô 80s Casa" loading="lazy" />
+            </div>
+            <div class="scene-card-body">
+              <div>
+                <div class="scene-tag">Retrô 80s • Steampunk</div>
+                <h3>Casa</h3>
+                <p>Madeira quente, abajur âmbar e vista calma para o bairro.</p>
+              </div>
+              <a class="btn btn-secondary" href="./app/"><span>Abrir</span></a>
+            </div>
+          </article>
+
+          <article class="glow-card scene-card reveal">
+            <div class="scene-card-media">
+              <img src="./app/assets/retro-building.jpg" alt="Ambiente Retrô 80s Prédio" loading="lazy" />
+            </div>
+            <div class="scene-card-body">
+              <div>
+                <div class="scene-tag">Retrô 80s • Steampunk</div>
+                <h3>Prédio</h3>
+                <p>Estante de discos na parede e panorama urbano clássico.</p>
+              </div>
+              <a class="btn btn-secondary" href="./app/"><span>Abrir</span></a>
+            </div>
+          </article>
+
+          <article class="glow-card scene-card reveal">
+            <div class="scene-card-media">
+              <img src="./app/assets/cyber-building.jpg" alt="Ambiente Cyberpunk 2077 Prédio" loading="lazy" />
+            </div>
+            <div class="scene-card-body">
+              <div>
+                <div class="scene-tag">Cyberpunk 2077 • Neon</div>
+                <h3>Prédio</h3>
+                <p>Cobertura tech-noir acima da metrópole em neon.</p>
+              </div>
+              <a class="btn btn-secondary" href="./app/"><span>Abrir</span></a>
+            </div>
+          </article>
+
+          <article class="glow-card scene-card reveal">
+            <div class="scene-card-media">
+              <img src="./app/assets/cyber-house.jpg" alt="Ambiente Cyberpunk 2077 Casa" loading="lazy" />
+            </div>
+            <div class="scene-card-body">
+              <div>
+                <div class="scene-tag">Cyberpunk 2077 • Neon</div>
+                <h3>Casa</h3>
+                <p>Estúdio intimista com fita LED personalizável na mesa.</p>
+              </div>
+              <a class="btn btn-secondary" href="./app/"><span>Abrir</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">// Recursos da sala</div>
+          <h2 class="section-title">Interação real em cada canto da tela</h2>
+          <p class="section-desc">
+            Controle luz, clima, trilha e atmosfera com resposta visual imediata.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="glow-card feature-card reveal">
+            <div class="feature-icon">🪟</div>
+            <h3>Janela Pixel Art 16-bit</h3>
+            <p>Cidade viva atrás dos vidros reais com modos Dia, Tarde, Noite, Estrelas &amp; Luar, Limpo, Chuva e Neve — ou foto original.</p>
+          </article>
+          <article class="glow-card feature-card reveal">
+            <div class="feature-icon">📻</div>
+            <h3>17 Rádios MP3 24/7 Nativas</h3>
+            <p>Bossa Nova, Jazz, Lo-fi, Soul 45rpm, Synthwave, Dark Synth e Ambient em streaming direto — tocam até com a tela apagada no Android.</p>
+          </article>
+          <article class="glow-card feature-card reveal">
+            <div class="feature-icon">💿</div>
+            <h3>8 Discos Demo Offline</h3>
+            <p>Trilhas autorais sintetizadas em tempo real no próprio navegador para quando você estiver sem internet.</p>
+          </article>
+          <article class="glow-card feature-card reveal">
+            <div class="feature-icon">💡</div>
+            <h3>LED &amp; Interruptor Mecânico</h3>
+            <p>Acenda e apague a luz com som realista de clique e pinte o LED atrás da mesa em cor sólida ou gradiente.</p>
+          </article>
+          <article class="glow-card feature-card reveal">
+            <div class="feature-icon">🕒</div>
+            <h3>Relógio, Letras &amp; Modo Zen</h3>
+            <p>Relógio discreto quando pausado, letras sincronizadas na parede quando disponíveis e modo zen para imersão total.</p>
+          </article>
+          <article class="glow-card feature-card reveal">
+            <div class="feature-icon">📁</div>
+            <h3>Seus Próprios Áudios</h3>
+            <p>Suba arquivos MP3/M4A locais do aparelho direto para a vitrola ou adicione seus links favoritos quando quiser variar.</p>
+          </article>
+        </div>
+
+        <div class="stats-strip">
+          <div class="glow-card stat-box reveal">
+            <div class="stat-val">4</div>
+            <div class="stat-label">Ambientes vivos</div>
+          </div>
+          <div class="glow-card stat-box reveal">
+            <div class="stat-val">17</div>
+            <div class="stat-label">Rádios MP3 24/7</div>
+          </div>
+          <div class="glow-card stat-box reveal">
+            <div class="stat-val">8</div>
+            <div class="stat-label">Discos offline</div>
+          </div>
+          <div class="glow-card stat-box reveal">
+            <div class="stat-val">0</div>
+            <div class="stat-label">Anúncios ou logins</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD ANDROID -->
+    <section class="section" id="android">
+      <div class="container">
+        <div class="glow-card download-box reveal">
+          <img class="download-icon" src="./assets/nocturne-icon.jpg" alt="Ícone do aplicativo Android Nocturne Vinyl" />
+          <div>
+            <h2>Leve o Nocturne Vinyl no bolso</h2>
+            <p>
+              Baixe o APK oficial para Android e aproveite a sala em tela cheia, com rotação automática e reprodução em segundo plano com controles nativos na tela de bloqueio.
+            </p>
+            <div class="download-perks">
+              <span class="perk-pill">Segundo plano nativo</span>
+              <span class="perk-pill">Player na tela de bloqueio</span>
+              <span class="perk-pill">Vertical &amp; horizontal</span>
+              <span class="perk-pill">Tela cheia imersiva</span>
+            </div>
+            <div class="download-actions">
+              <a class="btn btn-primary btn-lg" href="./downloads/nocturne-vinyl.apk" download="nocturne-vinyl.apk"><span>⬇ Baixar APK para Android</span></a>
+              <a class="btn btn-secondary btn-lg" href="./app/"><span>▶ Testar no Navegador</span></a>
+            </div>
+            <div class="download-note">
+              Se o Android pedir permissão para instalar aplicativos de fontes desconhecidas, autorize para concluir a instalação.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Nocturne Vinyl</strong> — Idealizado e desenvolvido por Jefferson Magno.</div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="reopen-modal">Ver vitrola animada</button>
+        <a href="#ideia">A ideia</a>
+        <a href="#ambientes">Ambientes</a>
+        <a href="./app/">Web App</a>
+        <a href="./downloads/nocturne-vinyl.apk" download="nocturne-vinyl.apk">Baixar APK</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./landing.js"></script>
+</body>
+</html>
